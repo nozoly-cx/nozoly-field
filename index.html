@@ -85,9 +85,9 @@
   <header class="nozoly-header text-white sticky top-0 z-40 shadow-lg border-b border-teal-400/20">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-       <div class="bg-white px-3 py-1.5 rounded-2xl shadow-md border-2 border-[#008B9B]/30 flex items-center justify-center shrink-0">
-  <img src="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w400" alt="NOZOLY" class="h-10 w-auto object-contain" />
-</div>
+        <div class="bg-white px-3 py-1.5 rounded-2xl shadow-md border-2 border-[#008B9B]/30 flex items-center justify-center shrink-0">
+          <img src="https://drive.google.com/thumbnail?id=13t9SWhXghQBdu1Q76o6B8Pt5tENlYxG_&sz=w400" alt="NOZOLY" class="h-10 w-auto object-contain" />
+        </div>
         <div>
           <h1 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-[#22D3EE] inline-block animate-pulse"></span>
@@ -193,18 +193,7 @@
             class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-[#1A4B82]">
           </select>
         </div>
-        <div class="bg-slate-50 border-2 border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="field-icon-badge bg-blue-50 text-[#1A4B82]"><i class="fa-solid fa-location-dot"></i></span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS)</div>
-              <div id="gpsStatusText" class="text-[11px] font-bold text-slate-500 truncate">جارٍ تحديد الموقع تلقائياً...</div>
-            </div>
-          </div>
-          <button type="button" onclick="captureObserverGPS(true)" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-[#1A4B82] text-[11px] font-extrabold px-3 py-1.5 rounded-lg">
-            <i class="fa-solid fa-crosshairs ml-1"></i> <span id="gpsRefreshTxt">تحديث</span>
-          </button>
-        </div>
+
         <div id="err1" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
 
         <button type="button" onclick="goToStep2()"
@@ -271,12 +260,26 @@
           </div>
         </div>
 
+        <!-- الموقع الجغرافي (GPS) -->
+        <div class="card-box p-4 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="field-icon-badge bg-blue-50 text-[#1A4B82]"><i class="fa-solid fa-location-dot"></i></span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS)</div>
+              <div id="gpsStatusText" class="text-[11px] font-bold text-slate-500 truncate">جارٍ تحديد الموقع تلقائياً...</div>
+            </div>
+          </div>
+          <button type="button" onclick="captureObserverGPS(true)" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-[#1A4B82] text-[11px] font-extrabold px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-crosshairs ml-1"></i> <span id="gpsRefreshTxt">تحديث</span>
+          </button>
+        </div>
+
         <div class="card-box p-5 space-y-3">
           <label class="flex items-center gap-2 font-extrabold text-slate-800 text-base">
             <span class="w-8 h-8 rounded-xl bg-red-50 text-red-600 inline-flex items-center justify-center text-sm shrink-0">
               <i class="fa-solid fa-bell"></i>
             </span>
-            <span id="lblEsc">هل يحتاج التقرير إلى تصعيد عاجل؟ *</span>
+            <span id="lblEsc">هل يحتاج تصعيد عاجل؟ *</span>
           </label>
           <div class="grid grid-cols-2 gap-3">
             <button type="button" onclick="setEscalation('نعم')" id="escYes" class="choice-btn py-3.5 px-4 rounded-2xl border-2 border-slate-200 font-extrabold text-sm flex items-center justify-center gap-2">
@@ -306,7 +309,7 @@
         <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
           <button type="button" onclick="resetForm()" class="bg-[#1A4B82] hover:bg-[#103158] text-white font-extrabold px-5 py-3 rounded-2xl text-xs shadow-md">
             <i class="fa-solid fa-plus ml-1"></i> <span id="btnNewObs">بدء رصد جديد</span>
-            </button>
+          </button>
         </div>
       </section>
     </div>
@@ -324,46 +327,45 @@
       answers: {}
     };
     var STAGE_EN = {
-    "عامة": "General",
-    "الوصول والاستقبال": "Arrival & Reception",
-    "النقل والحافلات": "Transportation & Buses",
-    "السكن والفندق والخيمة": "Accommodation, Hotel & Tent",
-    "الإعاشة والضيافة": "Catering & Hospitality",
-    "منى و يوم التروية": "Mina & Day of Tarwiyah",
-    "عرفة": "Arafat",
-    "المبيت بمزدلفة": "Muzdalifah Overnight",
-    "يوم النحر وجمرة العقبة والهدى والحلق": "Day of Nahr, Jamarat Al-Aqabah, Hady & Halq",
-    "طواف الإفاضة وسعي الحج": "Tawaf Al-Ifadah & Hajj Sa'i",
-    "أيام التشريق والجمرات": "Days of Tashreeq & Jamarat",
-    "المغادرة وطواف الوداع": "Departure & Farewell Tawaf"
-  };
+      "عامة": "General",
+      "الوصول والاستقبال": "Arrival & Reception",
+      "النقل والحافلات": "Transportation & Buses",
+      "السكن والفندق والخيمة": "Accommodation, Hotel & Tent",
+      "الإعاشة والضيافة": "Catering & Hospitality",
+      "منى و يوم التروية": "Mina & Day of Tarwiyah",
+      "عرفة": "Arafat",
+      "المبيت بمزدلفة": "Muzdalifah Overnight",
+      "يوم النحر وجمرة العقبة والهدى والحلق": "Day of Nahr, Jamarat Al-Aqabah, Hady & Halq",
+      "طواف الإفاضة وسعي الحج": "Tawaf Al-Ifadah & Hajj Sa'i",
+      "أيام التشريق والجمرات": "Days of Tashreeq & Jamarat",
+      "المغادرة وطواف الوداع": "Departure & Farewell Tawaf"
+    };
 
-  var DIM_EN = {
-    "البيئة": "Environment",
-    "الخدمات": "Services",
-    "المحسن / العاملون": "Staff & Service Providers",
-    "الشعائر": "Rituals"
-  };
+    var DIM_EN = {
+      "البيئة": "Environment",
+      "الخدمات": "Services",
+      "المحسن / العاملون": "Staff & Service Providers",
+      "الشعائر": "Rituals"
+    };
 
-  function tStage(name) {
-    return (state.lang === "en" && STAGE_EN[name]) ? STAGE_EN[name] : name;
-  }
-
-  function tDim(name) {
-    return (state.lang === "en" && DIM_EN[name]) ? DIM_EN[name] : name;
-  }
-
-  function refreshStageSelectLabels() {
-    var sel = document.getElementById("stageSelect");
-    if (!sel || !CRITERIA_DATA.stages) return;
-    for (var i = 0; i < sel.options.length; i++) {
-      var raw = sel.options[i].value;
-      var count = (CRITERIA_DATA.itemsByStage[raw] || []).length;
-      sel.options[i].textContent = tStage(raw) + " (" + count + ")";
+    function tStage(name) {
+      return (state.lang === "en" && STAGE_EN[name]) ? STAGE_EN[name] : name;
     }
-  }
 
-    // تنسيق وأيقونات الأبعاد الأربعة بشكل احترافي ومتناسق
+    function tDim(name) {
+      return (state.lang === "en" && DIM_EN[name]) ? DIM_EN[name] : name;
+    }
+
+    function refreshStageSelectLabels() {
+      var sel = document.getElementById("stageSelect");
+      if (!sel || !CRITERIA_DATA.stages) return;
+      for (var i = 0; i < sel.options.length; i++) {
+        var raw = sel.options[i].value;
+        var count = (CRITERIA_DATA.itemsByStage[raw] || []).length;
+        sel.options[i].textContent = tStage(raw) + " (" + count + ")";
+      }
+    }
+
     function getDimensionStyle(dim) {
       var d = String(dim || "").trim();
       if (d.indexOf("البيئة") !== -1) {
@@ -406,7 +408,6 @@
       };
     }
 
-
     function toggleLang() {
       state.lang = (state.lang === "ar") ? "en" : "ar";
       document.getElementById("htmlRoot").dir = (state.lang === "ar") ? "rtl" : "ltr";
@@ -431,7 +432,7 @@
       document.getElementById("lblImprove").textContent = ar ? "نقاط التحسين" : "Areas for Improvement";
       document.getElementById("lblAction").textContent = ar ? "الإجراء المقترح" : "Suggested Action";
       document.getElementById("lblExtra").textContent = ar ? "مقترحات إضافية" : "Additional Suggestions";
-      document.getElementById("lblEsc").textContent = ar ? "هل يحتاج التقرير إلى تصعيد عاجل؟ *" : "Does this report need urgent escalation? *";
+      document.getElementById("lblEsc").textContent = ar ? "هل يحتاج تصعيد عاجل؟ *" : "Does it need urgent escalation? *";
       document.getElementById("escYesTxt").textContent = ar ? "نعم، تصعيد عاجل" : "Yes, Escalate";
       document.getElementById("escNoTxt").textContent = ar ? "لا" : "No";
       document.getElementById("btnBack2").textContent = ar ? "السابق" : "Back";
@@ -439,26 +440,27 @@
       document.getElementById("doneTitle").textContent = ar ? "تم حفظ تقرير الرصد الميداني بنجاح" : "Field Observation Saved Successfully";
       document.getElementById("btnNewObs").textContent = ar ? "بدء رصد جديد" : "New Observation";
       updateProgress(state.step);
-      
+
       var adm = document.getElementById("adminBtnTxt");
-    if (adm) adm.textContent = ar ? "لوحة المسؤول" : "Admin Panel";
-    refreshStageSelectLabels();
-    var gpsTitle = document.getElementById("lblGps");
-    if (gpsTitle) gpsTitle.textContent = ar ? "الموقع الجغرافي (GPS)" : "GPS Location";
-    var gpsBtn = document.getElementById("gpsRefreshTxt");
-    if (gpsBtn) gpsBtn.textContent = ar ? "تحديث" : "Refresh";
-    var gpsSt = document.getElementById("gpsStatusText");
-    if (gpsSt) {
-      if (state.gpsLocation && state.gpsLocation.indexOf("http") === 0) {
-        var coords = state.gpsLocation.split("?q=")[1] || "";
-        gpsSt.innerHTML = '<span class="text-emerald-700 font-extrabold">' + (ar ? "تم التقاط الموقع (" : "Location captured (") + coords + ')</span>';
-      } else if (state.gpsLocation) {
-        gpsSt.innerHTML = '<span class="text-amber-700">' + (ar ? "تعذّر الالتقاط التلقائي (يمكنك الإرسال أو تفعيل الموقع)" : "Location blocked (you can still submit)") + '</span>';
+      if (adm) adm.textContent = ar ? "لوحة المسؤول" : "Admin Panel";
+      refreshStageSelectLabels();
+      var gpsTitle = document.getElementById("lblGps");
+      if (gpsTitle) gpsTitle.textContent = ar ? "الموقع الجغرافي (GPS)" : "GPS Location";
+      var gpsBtn = document.getElementById("gpsRefreshTxt");
+      if (gpsBtn) gpsBtn.textContent = ar ? "تحديث" : "Refresh";
+      var gpsSt = document.getElementById("gpsStatusText");
+      if (gpsSt) {
+        if (state.gpsLocation && state.gpsLocation.indexOf("http") === 0) {
+          var coords = state.gpsLocation.split("?q=")[1] || "";
+          gpsSt.innerHTML = '<span class="text-emerald-700 font-extrabold">' + (ar ? "تم التقاط الموقع (" : "Location captured (") + coords + ')</span>';
+        } else if (state.gpsLocation) {
+          gpsSt.innerHTML = '<span class="text-amber-700">' + (ar ? "تعذّر الالتقاط التلقائي (يمكنك الإرسال أو تفعيل الموقع)" : "Location blocked (you can still submit)") + '</span>';
+        }
       }
-    var shTitle = document.getElementById("stageHeaderTitle");
-    if (shTitle && state.stage) shTitle.textContent = tStage(state.stage);
-    var shSub = document.getElementById("stageHeaderSub");
-    if (shSub) shSub.textContent = ar ? "(نعم / لا / لا ينطبق) قيّم كل بند" : "Rate each item (Yes / No / N/A)";}
+      var shTitle = document.getElementById("stageHeaderTitle");
+      if (shTitle && state.stage) shTitle.textContent = tStage(state.stage);
+      var shSub = document.getElementById("stageHeaderSub");
+      if (shSub) shSub.textContent = ar ? "(نعم / لا / لا ينطبق) قيّم كل بند" : "Rate each item (Yes / No / N/A)";
     }
 
     function updateProgress(step) {
@@ -531,27 +533,27 @@
         }
 
         var cardCls = ans.evaluation === 'نعم' ? 'eval-ok' : (ans.evaluation === 'لا' ? 'eval-no' : (ans.evaluation === 'لا ينطبق' ? 'eval-na' : ''));
-      var showExtra = (ans.evaluation === 'نعم' || ans.evaluation === 'لا' || ans.evaluation === 'لا ينطبق');
-    var showRisk = (ans.evaluation === 'نعم');
-      var itemText = ar ? it.observationItem : (it.itemEn || it.observationItem);
-      var critText = ar ? it.criterion : (it.criterionEn || it.criterion);
+        var showExtra = (ans.evaluation === 'نعم' || ans.evaluation === 'لا' || ans.evaluation === 'لا ينطبق');
+        var showRisk = (ans.evaluation === 'نعم' || ans.evaluation === 'لا');
+        var itemText = ar ? it.observationItem : (it.itemEn || it.observationItem);
+        var critText = ar ? it.criterion : (it.criterionEn || it.criterion);
 
-      html += '<div id="itemCard_' + it.itemNumber + '" class="card-box ' + cardCls + ' p-4 space-y-3">' +
-        '<div class="flex items-start gap-2.5">' +
-          '<span class="w-7 h-7 shrink-0 rounded-lg ' + dimStyle.numCls + ' flex items-center justify-center text-xs font-extrabold">' + it.itemNumber + '</span>' +
-          '<div><div class="font-bold text-sm text-slate-800">' + itemText + '</div>' +
-          '<span class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md"><i class="fa-solid fa-tag text-[9px] text-slate-400"></i> ' + critText + '</span></div>' +
-        '</div>' +
-        '<div class="grid grid-cols-3 gap-2">' +
-          '<button type="button" onclick="setEval(' + it.itemNumber + ',\'نعم\')" class="eval-btn ' + (ans.evaluation === 'نعم' ? 'active-ok' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-check"></i> ' + (ar ? 'نعم' : 'Yes') + '</button>' +
-          '<button type="button" onclick="setEval(' + it.itemNumber + ',\'لا\')" class="eval-btn ' + (ans.evaluation === 'لا' ? 'active-no' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-xmark"></i> ' + (ar ? 'لا' : 'No') + '</button>' +
-          '<button type="button" onclick="setEval(' + it.itemNumber + ',\'لا ينطبق\')" class="eval-btn ' + (ans.evaluation === 'لا ينطبق' ? 'active-na' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-minus"></i> ' + (ar ? 'لا ينطبق' : 'N/A') + '</button>' +
-        '</div>';
+        html += '<div id="itemCard_' + it.itemNumber + '" class="card-box ' + cardCls + ' p-4 space-y-3">' +
+          '<div class="flex items-start gap-2.5">' +
+            '<span class="w-7 h-7 shrink-0 rounded-lg ' + dimStyle.numCls + ' flex items-center justify-center text-xs font-extrabold">' + it.itemNumber + '</span>' +
+            '<div><div class="font-bold text-sm text-slate-800">' + itemText + '</div>' +
+            '<span class="inline-flex items-center gap-1 mt-1 text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md"><i class="fa-solid fa-tag text-[9px] text-slate-400"></i> ' + critText + '</span></div>' +
+          '</div>' +
+          '<div class="grid grid-cols-3 gap-2">' +
+            '<button type="button" onclick="setEval(' + it.itemNumber + ',\'نعم\')" class="eval-btn ' + (ans.evaluation === 'نعم' ? 'active-ok' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-check"></i> ' + (ar ? 'نعم' : 'Yes') + '</button>' +
+            '<button type="button" onclick="setEval(' + it.itemNumber + ',\'لا\')" class="eval-btn ' + (ans.evaluation === 'لا' ? 'active-no' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-xmark"></i> ' + (ar ? 'لا' : 'No') + '</button>' +
+            '<button type="button" onclick="setEval(' + it.itemNumber + ',\'لا ينطبق\')" class="eval-btn ' + (ans.evaluation === 'لا ينطبق' ? 'active-na' : '') + ' py-2.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-minus"></i> ' + (ar ? 'لا ينطبق' : 'N/A') + '</button>' +
+          '</div>';
 
         if (showExtra) {
           html += '<div class="pt-2 border-t border-slate-100 space-y-2.5">';
           if (showRisk) {
-            html += '<div><label class="flex items-center gap-1.5 text-[11px] font-extrabold text-red-700 mb-1.5"><i class="fa-solid fa-gauge-high"></i> ' + (ar ? 'مستوى الخطورة *' : 'Risk Level *') + '</label>' +
+            html += '<div><label class="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-700 mb-1.5"><i class="fa-solid fa-gauge-high text-red-600"></i> ' + (ar ? 'مستوى الخطورة (اختياري)' : 'Risk Level (Optional)') + '</label>' +
               '<div class="grid grid-cols-3 gap-2">' +
                 '<button type="button" onclick="setRisk(' + it.itemNumber + ',\'عالي\')" class="risk-btn ' + (ans.riskLevel === 'عالي' ? 'active-high' : '') + ' py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1"><i class="fa-solid fa-circle-exclamation"></i> ' + (ar ? 'عالي' : 'High') + '</button>' +
                 '<button type="button" onclick="setRisk(' + it.itemNumber + ',\'متوسط\')" class="risk-btn ' + (ans.riskLevel === 'متوسط' ? 'active-med' : '') + ' py-2 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> ' + (ar ? 'متوسط' : 'Medium') + '</button>' +
@@ -577,69 +579,69 @@
     function setEval(num, val) {
       if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
       state.answers[num].evaluation = val;
-      if (val !== 'نعم') state.answers[num].riskLevel = "";
+      if (val !== 'نعم' && val !== 'لا') state.answers[num].riskLevel = "";
       document.getElementById("err2").classList.add("hidden");
       saveDraft();
       renderItems();
-      
     }
 
     function setRisk(num, val) {
-      if (!state.answers[num]) state.answers[num] = { evaluation: "نعم", riskLevel: "", notes: "", photoBase64: "" };
-      state.answers[num].riskLevel = val;
+      if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
+      state.answers[num].riskLevel = (state.answers[num].riskLevel === val) ? "" : val;
       document.getElementById("err2").classList.add("hidden");
       saveDraft();
       renderItems();
     }
 
-function setNote(num, val) {
-  if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
-  state.answers[num].notes = val;
-  if (String(val || "").trim()) document.getElementById("err2").classList.add("hidden");
-  saveDraft();
-}
+    function setNote(num, val) {
+      if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
+      state.answers[num].notes = val;
+      if (String(val || "").trim()) document.getElementById("err2").classList.add("hidden");
+      saveDraft();
+    }
 
-function handlePhoto(num, input) {
-  if (!input.files || !input.files[0]) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var img = new Image();
-    img.onload = function() {
-      var finalData = e.target.result;
-      try {
-        var maxSide = 1200;
-        var w = img.width;
-        var h = img.height;
-        if (w > maxSide || h > maxSide) {
-          if (w > h) {
-            h = Math.round(h * (maxSide / w));
-            w = maxSide;
-          } else {
-            w = Math.round(w * (maxSide / h));
-            h = maxSide;
-          }
-        }
-        var canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-        finalData = canvas.toDataURL("image/jpeg", 0.72);
-      } catch (err) {}
-      if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
-      state.answers[num].photoBase64 = finalData;
-      document.getElementById("err2").classList.add("hidden");
-      renderItems();
-    };
-    img.onerror = function() {
-      if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
-      state.answers[num].photoBase64 = e.target.result;
-      document.getElementById("err2").classList.add("hidden");
-      renderItems();
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(input.files[0]);
-}
+    function handlePhoto(num, input) {
+      if (!input.files || !input.files[0]) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var finalData = e.target.result;
+          try {
+            var maxSide = 1200;
+            var w = img.width;
+            var h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w > h) {
+                h = Math.round(h * (maxSide / w));
+                w = maxSide;
+              } else {
+                w = Math.round(w * (maxSide / h));
+                h = maxSide;
+              }
+            }
+            var canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            finalData = canvas.toDataURL("image/jpeg", 0.72);
+          } catch (err) {}
+          if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
+          state.answers[num].photoBase64 = finalData;
+          document.getElementById("err2").classList.add("hidden");
+          renderItems();
+        };
+        img.onerror = function() {
+          if (!state.answers[num]) state.answers[num] = { evaluation: "", riskLevel: "", notes: "", photoBase64: "" };
+          state.answers[num].photoBase64 = e.target.result;
+          document.getElementById("err2").classList.add("hidden");
+          renderItems();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
     function updateCounter() {
       var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
       var done = 0;
@@ -650,59 +652,51 @@ function handlePhoto(num, input) {
     }
 
     function goToStep3() {
-  var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
-  for (var i = 0; i < items.length; i++) {
-    var ans = state.answers[items[i].itemNumber];
-    if (!ans || !ans.evaluation) {
-      var err = document.getElementById("err2");
-      err.textContent = (state.lang === "ar") ? "يرجى تقييم جميع البنود قبل الانتقال للملخص." : "Please evaluate all items first.";
-      err.classList.remove("hidden");
-      var el = document.getElementById("itemCard_" + items[i].itemNumber);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    if (ans.evaluation === 'نعم' && !ans.riskLevel) {
-        var errR = document.getElementById("err2");
-        errR.textContent = (state.lang === "ar") ? "يرجى تحديد مستوى الخطورة للبنود المقيمة بـ (نعم)." : "Please select Risk Level for items marked (Yes).";
-        errR.classList.remove("hidden");
-        var elR = document.getElementById("itemCard_" + items[i].itemNumber);
-        if (elR) elR.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
+      var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
+      for (var i = 0; i < items.length; i++) {
+        var ans = state.answers[items[i].itemNumber];
+        if (!ans || !ans.evaluation) {
+          var err = document.getElementById("err2");
+          err.textContent = (state.lang === "ar") ? "يرجى تقييم جميع البنود قبل الانتقال للملخص." : "Please evaluate all items first.";
+          err.classList.remove("hidden");
+          var el = document.getElementById("itemCard_" + items[i].itemNumber);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
+          var errH = document.getElementById("err2");
+          errH.textContent = (state.lang === "ar") ? "للبنود ذات الخطورة العالية، يرجى كتابة ملاحظة أو إرفاق صورة شاهد." : "For High Risk items, please add a note or attach an evidence photo.";
+          errH.classList.remove("hidden");
+          var elH = document.getElementById("itemCard_" + items[i].itemNumber);
+          if (elH) elH.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
       }
-      if (ans.evaluation === 'نعم' && ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
-        var errH = document.getElementById("err2");
-        errH.textContent = (state.lang === "ar") ? "للبنود ذات الخطورة العالية، يرجى كتابة ملاحظة أو إرفاق صورة شاهد." : "For High Risk items, please add a note or attach an evidence photo.";
-        errH.classList.remove("hidden");
-        var elH = document.getElementById("itemCard_" + items[i].itemNumber);
-        if (elH) elH.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
+      document.getElementById("err2").classList.add("hidden");
+      document.getElementById("step2Section").classList.add("hidden");
+      document.getElementById("step3Section").classList.remove("hidden");
+      updateProgress(3);
+      window.scrollTo(0, 0);
     }
-  document.getElementById("err2").classList.add("hidden");
-  document.getElementById("step2Section").classList.add("hidden");
-  document.getElementById("step3Section").classList.remove("hidden");
-  updateProgress(3);
-  window.scrollTo(0, 0);
-}
 
-function setEscalation(val, skipSave) {
-  state.escalation = val;
-  document.getElementById("escYes").classList.toggle("urgent-active", val === "نعم");
-  document.getElementById("escNo").classList.toggle("active", val === "لا");
-  if (!skipSave) saveDraft();
-}
+    function setEscalation(val, skipSave) {
+      state.escalation = val;
+      document.getElementById("escYes").classList.toggle("urgent-active", val === "نعم");
+      document.getElementById("escNo").classList.toggle("active", val === "لا");
+      if (!skipSave) saveDraft();
+    }
 
     function submitObservation() {
-    if (!state.escalation) {
-      alert((state.lang === "ar") ? "يرجى تحديد هل يحتاج التقرير إلى تصعيد عاجل (نعم أو لا) قبل الإرسال." : "Please select whether the report needs urgent escalation (Yes or No) before submitting.");
-      var escEl = document.getElementById("escYes");
-      if (escEl) escEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
-    var btn = document.getElementById("btnSubmit");
-    if (btn.disabled) return;
-    btn.disabled = true;
-    document.getElementById("btnSubmitTxt").textContent = (state.lang === "ar") ? "جارٍ الحفظ..." : "Saving...";
+      if (!state.escalation) {
+        alert((state.lang === "ar") ? "يرجى تحديد هل يحتاج تصعيد عاجل (نعم أو لا) قبل الإرسال." : "Please select whether it needs urgent escalation (Yes or No) before submitting.");
+        var escEl = document.getElementById("escYes");
+        if (escEl) escEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      var btn = document.getElementById("btnSubmit");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      document.getElementById("btnSubmitTxt").textContent = (state.lang === "ar") ? "جارٍ الحفظ..." : "Saving...";
 
       var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
       var detailsList = [];
@@ -732,22 +726,21 @@ function setEscalation(val, skipSave) {
         suggestedAction: document.getElementById("actionInput").value.trim(),
         additionalSuggestions: document.getElementById("extraInput").value.trim(),
         needsEscalation: state.escalation,
-       userLanguage: (state.lang === "ar") ? "العربية - العربية (Arabic)" : "English",
-      gpsLocation: state.gpsLocation || "",
-      details: detailsList
-    };
+        userLanguage: (state.lang === "ar") ? "العربية - العربية (Arabic)" : "English",
+        gpsLocation: state.gpsLocation || "",
+        details: detailsList
+      };
 
       google.script.run
         .withSuccessHandler(function(res) {
           document.getElementById("step3Section").classList.add("hidden");
           document.getElementById("doneSection").classList.remove("hidden");
           var nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      document.getElementById("doneIdText").textContent = (state.lang === "ar")
-        ? ("المرجع: #" + (res.observationId || "") + " | مركز " + payload.centerNumber + " | " + payload.stage + " | " + nowTime)
-        : ("Ref: #" + (res.observationId || "") + " | Center " + payload.centerNumber + " | " + payload.stage + " | " + nowTime);
-      updateProgress(4);
-      clearDraft();
-          
+          document.getElementById("doneIdText").textContent = (state.lang === "ar")
+            ? ("المرجع: #" + (res.observationId || "") + " | مركز " + payload.centerNumber + " | " + payload.stage + " | " + nowTime)
+            : ("Ref: #" + (res.observationId || "") + " | Center " + payload.centerNumber + " | " + payload.stage + " | " + nowTime);
+          updateProgress(4);
+          clearDraft();
           window.scrollTo(0, 0);
         })
         .withFailureHandler(function(e) {
@@ -760,438 +753,439 @@ function setEscalation(val, skipSave) {
 
     var DRAFT_KEY = "nozoly_observer_draft_v1";
 
-function saveDraft() {
-  try {
-    var cleanAnswers = {};
-    for (var k in state.answers) {
-      if (state.answers.hasOwnProperty(k)) {
-        cleanAnswers[k] = {
-          evaluation: state.answers[k].evaluation || "",
-          riskLevel: state.answers[k].riskLevel || "",
-          notes: state.answers[k].notes || "",
-          photoBase64: ""
+    function saveDraft() {
+      try {
+        var cleanAnswers = {};
+        for (var k in state.answers) {
+          if (state.answers.hasOwnProperty(k)) {
+            cleanAnswers[k] = {
+              evaluation: state.answers[k].evaluation || "",
+              riskLevel: state.answers[k].riskLevel || "",
+              notes: state.answers[k].notes || "",
+              photoBase64: ""
+            };
+          }
+        }
+        var draft = {
+          savedAt: Date.now(),
+          observerName: document.getElementById("observerNameInput").value,
+          center: document.getElementById("centerInput").value,
+          group: document.getElementById("groupInput").value,
+          nationality: document.getElementById("nationalityInput").value,
+          stage: document.getElementById("stageSelect").value,
+          strengths: document.getElementById("strengthsInput").value,
+          improve: document.getElementById("improveInput").value,
+          action: document.getElementById("actionInput").value,
+          extra: document.getElementById("extraInput").value,
+          escalation: state.escalation,
+          answers: cleanAnswers
         };
-      }
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (e) {}
     }
-    var draft = {
-      savedAt: Date.now(),
-      observerName: document.getElementById("observerNameInput").value,
-      center: document.getElementById("centerInput").value,
-      group: document.getElementById("groupInput").value,
-      nationality: document.getElementById("nationalityInput").value,
-      stage: document.getElementById("stageSelect").value,
-      strengths: document.getElementById("strengthsInput").value,
-      improve: document.getElementById("improveInput").value,
-      action: document.getElementById("actionInput").value,
-      extra: document.getElementById("extraInput").value,
-      escalation: state.escalation,
-      answers: cleanAnswers
-    };
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-  } catch (e) {}
-}
 
-function restoreDraft() {
-  try {
-    var raw = localStorage.getItem(DRAFT_KEY);
-    if (!raw) return;
-    var d = JSON.parse(raw);
-    if (!d || (d.savedAt && (Date.now() - d.savedAt > 12 * 60 * 60 * 1000))) {
-      clearDraft();
-      return;
+    function restoreDraft() {
+      try {
+        var raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        var d = JSON.parse(raw);
+        if (!d || (d.savedAt && (Date.now() - d.savedAt > 12 * 60 * 60 * 1000))) {
+          clearDraft();
+          return;
+        }
+        if (d.observerName) document.getElementById("observerNameInput").value = d.observerName;
+        if (d.center) document.getElementById("centerInput").value = d.center;
+        if (d.group) document.getElementById("groupInput").value = d.group;
+        if (d.nationality) document.getElementById("nationalityInput").value = d.nationality;
+        if (d.stage && CRITERIA_DATA.stages.indexOf(d.stage) !== -1) {
+          document.getElementById("stageSelect").value = d.stage;
+          state.stage = d.stage;
+        }
+        if (d.strengths) document.getElementById("strengthsInput").value = d.strengths;
+        if (d.improve) document.getElementById("improveInput").value = d.improve;
+        if (d.action) document.getElementById("actionInput").value = d.action;
+        if (d.extra) document.getElementById("extraInput").value = d.extra;
+        if (d.answers) state.answers = d.answers;
+        setEscalation(d.escalation || "", true);
+      } catch (e) {}
     }
-    if (d.observerName) document.getElementById("observerNameInput").value = d.observerName;
-    if (d.center) document.getElementById("centerInput").value = d.center;
-    if (d.group) document.getElementById("groupInput").value = d.group;
-    if (d.nationality) document.getElementById("nationalityInput").value = d.nationality;
-    if (d.stage && CRITERIA_DATA.stages.indexOf(d.stage) !== -1) {
-      document.getElementById("stageSelect").value = d.stage;
-      state.stage = d.stage;
+
+    function clearDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
     }
-    if (d.strengths) document.getElementById("strengthsInput").value = d.strengths;
-    if (d.improve) document.getElementById("improveInput").value = d.improve;
-    if (d.action) document.getElementById("actionInput").value = d.action;
-    if (d.extra) document.getElementById("extraInput").value = d.extra;
-    if (d.answers) state.answers = d.answers;
-    setEscalation(d.escalation || "", true);
-  } catch (e) {}
-}
 
-function clearDraft() {
-  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-}
-
-function resetForm() {
-  state.answers = {};
-  state.escalation = "";
-setEscalation("", true);
-  document.getElementById("observerNameInput").value = "";
-  document.getElementById("centerInput").value = "";
-  document.getElementById("groupInput").value = "";
-  document.getElementById("nationalityInput").value = "";
-  document.getElementById("strengthsInput").value = "";
-  document.getElementById("improveInput").value = "";
-  document.getElementById("actionInput").value = "";
-  document.getElementById("extraInput").value = "";
-  document.getElementById("btnSubmit").disabled = false;
-  document.getElementById("btnSubmitTxt").textContent = (state.lang === "ar") ? "حفظ وإرسال الرصد" : "Save & Submit Report";
-  document.getElementById("doneSection").classList.add("hidden");
-  document.getElementById("step1Section").classList.remove("hidden");
-  clearDraft();
-  updateProgress(1);
-}
-
-(function initObserver() {
-  document.getElementById("todayBadge").textContent = new Date().toISOString().split("T")[0];
-  var draftIds = ["observerNameInput", "centerInput", "groupInput", "nationalityInput", "stageSelect", "strengthsInput", "improveInput", "actionInput", "extraInput"];
-  for (var idx = 0; idx < draftIds.length; idx++) {
-    var inp = document.getElementById(draftIds[idx]);
-    if (inp) {
-      inp.addEventListener("input", saveDraft);
-      inp.addEventListener("change", saveDraft);
-    }
-  }
-  google.script.run
-    .withSuccessHandler(function(data) {
-      CRITERIA_DATA = data || { stages: [], itemsByStage: {} };
-      var sel = document.getElementById("stageSelect");
-      sel.innerHTML = "";
-      for (var i = 0; i < CRITERIA_DATA.stages.length; i++) {
-        var opt = document.createElement("option");
-        opt.value = CRITERIA_DATA.stages[i];
-        opt.textContent = CRITERIA_DATA.stages[i] + " (" + CRITERIA_DATA.itemsByStage[CRITERIA_DATA.stages[i]].length + ")";
-        sel.appendChild(opt);
-      }
-      restoreDraft();
-      document.getElementById("loadingBox").classList.add("hidden");
+    function resetForm() {
+      state.answers = {};
+      state.escalation = "";
+      setEscalation("", true);
+      document.getElementById("observerNameInput").value = "";
+      document.getElementById("centerInput").value = "";
+      document.getElementById("groupInput").value = "";
+      document.getElementById("nationalityInput").value = "";
+      document.getElementById("strengthsInput").value = "";
+      document.getElementById("improveInput").value = "";
+      document.getElementById("actionInput").value = "";
+      document.getElementById("extraInput").value = "";
+      document.getElementById("btnSubmit").disabled = false;
+      document.getElementById("btnSubmitTxt").textContent = (state.lang === "ar") ? "حفظ وإرسال الرصد" : "Save & Submit Report";
+      document.getElementById("doneSection").classList.add("hidden");
       document.getElementById("step1Section").classList.remove("hidden");
-    })
-    .withFailureHandler(function(e) {
-      document.getElementById("loadingBox").innerHTML = '<p class="text-red-600 font-bold text-sm">خطأ في تحميل المعايير: ' + e.message + '</p>';
-    })
-    .getObserverCriteria();
-})();
-function captureObserverGPS(isManual) {
-  var statusEl = document.getElementById("gpsStatusText");
-  var ar = (state.lang === "ar");
-
-  if (!navigator.geolocation) {
-    if (statusEl) statusEl.textContent = ar ? "المتصفح لا يدعم تحديد الموقع" : "GPS not supported";
-    return;
-  }
-
-  if (statusEl) statusEl.textContent = ar ? "جارٍ تحديد الموقع..." : "Locating...";
-
-  function onSuccess(pos) {
-    var lat = pos.coords.latitude.toFixed(6);
-    var lng = pos.coords.longitude.toFixed(6);
-    var mapUrl = "https://maps.google.com/?q=" + lat + "," + lng;
-    state.gpsLocation = mapUrl;
-    if (statusEl) {
-      statusEl.innerHTML =
-        '<span class="text-emerald-700 font-extrabold">' +
-        (ar ? "تم التقاط الموقع (" : "Location captured (") + lat + ', ' + lng + ')</span> ' +
-        '<a href="' + mapUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-blue-50 text-[#1A4B82] border border-blue-200 px-2 py-0.5 rounded-lg text-[11px] font-bold hover:bg-blue-100 mx-1">' +
-        '<i class="fa-solid fa-location-dot"></i> ' + (ar ? "عرض على الخريطة" : "View on Map") + '</a>';
-    }
-  }
-
-  function onFinalError(err) {
-    if (!state.gpsLocation) state.gpsLocation = "غير متاح (محجوب من المتصفح)";
-    var msgAr = "تعذر الالتقاط التلقائي (يمكنك الإرسال أو الضغط على تحديث)";
-    var msgEn = "Location unavailable (you can still submit or tap refresh)";
-
-    if (err && err.code === 1) {
-      msgAr = "تم رفض إذن الموقع. فعّل الموقع للمتصفح من إعدادات الجهاز ثم اضغط تحديث";
-      msgEn = "Location permission denied. Enable it in browser/device settings then refresh";
-    } else if (err && err.code === 2) {
-      msgAr = "إشارة الموقع غير متاحة حالياً. فعّل Wi-Fi أو انتقل لمكان مفتوح ثم اضغط تحديث";
-      msgEn = "Location signal unavailable. Turn on Wi-Fi or move outdoors then refresh";
-    } else if (err && err.code === 3) {
-      msgAr = "انتهت مهلة تحديد الموقع. اضغط زر التحديث للمحاولة مجدداً";
-      msgEn = "Location request timed out. Tap refresh to try again";
+      clearDraft();
+      updateProgress(1);
     }
 
-    if (statusEl) {
-      statusEl.innerHTML = '<span class="text-amber-700">' + (ar ? msgAr : msgEn) + '</span>';
-    }
-  }
+    (function initObserver() {
+      document.getElementById("todayBadge").textContent = new Date().toISOString().split("T")[0];
+      var draftIds = ["observerNameInput", "centerInput", "groupInput", "nationalityInput", "stageSelect", "strengthsInput", "improveInput", "actionInput", "extraInput"];
+      for (var idx = 0; idx < draftIds.length; idx++) {
+        var inp = document.getElementById(draftIds[idx]);
+        if (inp) {
+          inp.addEventListener("input", saveDraft);
+          inp.addEventListener("change", saveDraft);
+        }
+      }
+      google.script.run
+        .withSuccessHandler(function(data) {
+          CRITERIA_DATA = data || { stages: [], itemsByStage: {} };
+          var sel = document.getElementById("stageSelect");
+          sel.innerHTML = "";
+          for (var i = 0; i < CRITERIA_DATA.stages.length; i++) {
+            var opt = document.createElement("option");
+            opt.value = CRITERIA_DATA.stages[i];
+            opt.textContent = CRITERIA_DATA.stages[i] + " (" + CRITERIA_DATA.itemsByStage[CRITERIA_DATA.stages[i]].length + ")";
+            sel.appendChild(opt);
+          }
+          restoreDraft();
+          document.getElementById("loadingBox").classList.add("hidden");
+          document.getElementById("step1Section").classList.remove("hidden");
+        })
+        .withFailureHandler(function(e) {
+          document.getElementById("loadingBox").innerHTML = '<p class="text-red-600 font-bold text-sm">خطأ في تحميل المعايير: ' + e.message + '</p>';
+        })
+        .getObserverCriteria();
+    })();
 
-  // المحاولة 1: دقة عالية عبر GPS
-  navigator.geolocation.getCurrentPosition(
-    onSuccess,
-    function(err) {
-      if (err && err.code === 1) {
-        onFinalError(err);
+    function captureObserverGPS(isManual) {
+      var statusEl = document.getElementById("gpsStatusText");
+      var ar = (state.lang === "ar");
+
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = ar ? "المتصفح لا يدعم تحديد الموقع" : "GPS not supported";
         return;
       }
-      // المحاولة 2: دقة قياسية عبر الشبكة/Wi-Fi (تحل مشكلة المباني وiOS)
+
+      if (statusEl) statusEl.textContent = ar ? "جارٍ تحديد الموقع..." : "Locating...";
+
+      function onSuccess(pos) {
+        var lat = pos.coords.latitude.toFixed(6);
+        var lng = pos.coords.longitude.toFixed(6);
+        var mapUrl = "https://maps.google.com/?q=" + lat + "," + lng;
+        state.gpsLocation = mapUrl;
+        if (statusEl) {
+          statusEl.innerHTML =
+            '<span class="text-emerald-700 font-extrabold">' +
+            (ar ? "تم التقاط الموقع (" : "Location captured (") + lat + ', ' + lng + ')</span> ' +
+            '<a href="' + mapUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 bg-blue-50 text-[#1A4B82] border border-blue-200 px-2 py-0.5 rounded-lg text-[11px] font-bold hover:bg-blue-100 mx-1">' +
+            '<i class="fa-solid fa-location-dot"></i> ' + (ar ? "عرض على الخريطة" : "View on Map") + '</a>';
+        }
+      }
+
+      function onFinalError(err) {
+        if (!state.gpsLocation) state.gpsLocation = "غير متاح (محجوب من المتصفح)";
+        var msgAr = "تعذر الالتقاط التلقائي (يمكنك الإرسال أو الضغط على تحديث)";
+        var msgEn = "Location unavailable (you can still submit or tap refresh)";
+
+        if (err && err.code === 1) {
+          msgAr = "تم رفض إذن الموقع. فعّل الموقع للمتصفح من إعدادات الجهاز ثم اضغط تحديث";
+          msgEn = "Location permission denied. Enable it in browser/device settings then refresh";
+        } else if (err && err.code === 2) {
+          msgAr = "إشارة الموقع غير متاحة حالياً. فعّل Wi-Fi أو انتقل لمكان مفتوح ثم اضغط تحديث";
+          msgEn = "Location signal unavailable. Turn on Wi-Fi or move outdoors then refresh";
+        } else if (err && err.code === 3) {
+          msgAr = "انتهت مهلة تحديد الموقع. اضغط زر التحديث للمحاولة مجدداً";
+          msgEn = "Location request timed out. Tap refresh to try again";
+        }
+
+        if (statusEl) {
+          statusEl.innerHTML = '<span class="text-amber-700">' + (ar ? msgAr : msgEn) + '</span>';
+        }
+      }
+
       navigator.geolocation.getCurrentPosition(
         onSuccess,
-        onFinalError,
-        { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
+        function(err) {
+          if (err && err.code === 1) {
+            onFinalError(err);
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            onSuccess,
+            onFinalError,
+            { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }
+          );
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
       );
-    },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }
-  );
-}
-
-  captureObserverGPS(false);
-
-  function openFieldAdminModal() {
-    if (sessionStorage.getItem("nozoly_field_admin_ok") === "1") {
-      showFieldDashboard();
-      return;
     }
-    var modal = document.getElementById("fieldPinModal");
-    if (!modal) {
-      modal = document.createElement("div");
-      modal.id = "fieldPinModal";
-      modal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4";
-      modal.innerHTML =
-        '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xs p-6 text-center space-y-4">' +
-          '<div class="w-12 h-12 rounded-2xl bg-[#1A4B82]/10 text-[#1A4B82] flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-lock"></i></div>' +
-          '<div><h3 class="font-extrabold text-slate-800 text-base">لوحة مسؤول الرصد الميداني</h3><p class="text-xs text-slate-500 mt-1">أدخل الرمز السري (4 أرقام)</p></div>' +
-          '<input id="fieldPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full text-center text-2xl tracking-[0.5em] font-black border-2 border-slate-200 focus:border-[#1A4B82] focus:outline-none rounded-2xl py-3 text-slate-800" />' +
-          '<div id="fieldPinErr" class="text-xs font-bold text-red-600 hidden">الرمز غير صحيح</div>' +
-          '<div class="flex gap-2">' +
-            '<button type="button" id="fieldPinCancel" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold">إلغاء</button>' +
-            '<button type="button" id="fieldPinConfirm" class="flex-1 py-2.5 rounded-xl bg-[#1A4B82] text-white text-xs font-extrabold">دخول</button>' +
-          '</div>' +
-        '</div>';
-      document.body.appendChild(modal);
-      var inp = document.getElementById("fieldPinInput");
-      var err = document.getElementById("fieldPinErr");
-      function checkFieldPin() {
-        if (inp.value === "2026") {
-          sessionStorage.setItem("nozoly_field_admin_ok", "1");
-          modal.classList.add("hidden");
-          inp.value = "";
-          showFieldDashboard();
-        } else {
-          err.classList.remove("hidden");
-          inp.value = "";
-          inp.focus();
-        }
+
+    captureObserverGPS(false);
+
+    function openFieldAdminModal() {
+      if (sessionStorage.getItem("nozoly_field_admin_ok") === "1") {
+        showFieldDashboard();
+        return;
       }
-      inp.addEventListener("input", function() { err.classList.add("hidden"); if (inp.value.length === 4) checkFieldPin(); });
-      document.getElementById("fieldPinConfirm").onclick = checkFieldPin;
-      document.getElementById("fieldPinCancel").onclick = function() { modal.classList.add("hidden"); inp.value = ""; };
-    }
-    modal.classList.remove("hidden");
-    setTimeout(function() { document.getElementById("fieldPinInput").focus(); }, 50);
-  }
-
-  function showFieldDashboard() {
-    var dModal = document.getElementById("fieldAdminDashboardModal");
-    if (!dModal) {
-      dModal = document.createElement("div");
-      dModal.id = "fieldAdminDashboardModal";
-      dModal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3";
-      dModal.innerHTML =
-        '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">' +
-          '<div class="bg-[#1A4B82] text-white px-5 py-4 flex items-center justify-between">' +
-            '<div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> لوحة مؤشرات الرصد الميداني</div>' +
-            '<button type="button" onclick="document.getElementById(\'fieldAdminDashboardModal\').classList.add(\'hidden\')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>' +
-          '</div>' +
-          '<div id="fieldDashBody" class="p-4 overflow-y-auto space-y-3 text-xs">جارٍ تحميل البيانات...</div>' +
-        '</div>';
-      document.body.appendChild(dModal);
-    }
-    dModal.classList.remove("hidden");
-    var body = document.getElementById("fieldDashBody");
-    body.innerHTML = '<div class="text-center text-slate-500 py-6 font-bold">جارٍ تحديث مؤشرات الرصد الميداني...</div>';
-
-    google.script.run
-      .withSuccessHandler(function(res) {
-        var rows = (res.stages || []).map(function(s) {
-          return '<tr class="border-b border-slate-100">' +
-            '<td class="py-2 px-2 font-bold text-slate-800">' + s.stage + '</td>' +
-            '<td class="py-2 px-2 text-center font-extrabold text-[#1A4B82]">' + s.rounds + '</td>' +
-            '<td class="py-2 px-2 text-center font-extrabold ' + (s.escalations > 0 ? 'text-red-600' : 'text-slate-500') + '">' + s.escalations + '</td>' +
-            '<td class="py-2 px-2 text-center font-bold text-emerald-700">' + s.compliancePct + '%</td>' +
-          '</tr>';
-        }).join("");
-
-        body.innerHTML =
-          '<div class="grid grid-cols-3 gap-2">' +
-            '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-slate-500">إجمالي الجولات</div><div class="text-base font-black text-[#1A4B82] mt-1">' + res.totalRounds + '</div><div class="text-[10px] font-bold text-slate-500 mt-0.5">اليوم: ' + res.todayRounds + '</div></div>' +
-            '<div class="bg-red-50 border border-red-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-red-700">تصعيدات عاجلة</div><div class="text-base font-black text-red-600 mt-1">' + res.urgentEscalations + '</div></div>' +
-            '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-amber-800">بنود عالية الخطورة</div><div class="text-base font-black text-amber-700 mt-1">' + res.highRiskItems + '</div></div>' +
-          '</div>' +
-          (res.sheetUrl ? '<div class="text-left"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#008B9B] hover:underline"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
-          '<div class="border border-slate-200 rounded-2xl overflow-hidden">' +
-            '<table class="w-full text-right border-collapse">' +
-              '<thead class="bg-slate-100 text-slate-600"><tr><th class="py-2 px-2">المرحلة</th><th class="py-2 px-2 text-center">الجولات</th><th class="py-2 px-2 text-center">التصعيدات</th><th class="py-2 px-2 text-center">الالتزام</th></tr></thead>' +
-              '<tbody>' + rows + '</tbody>' +
-            '</table>' +
+      var modal = document.getElementById("fieldPinModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "fieldPinModal";
+        modal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4";
+        modal.innerHTML =
+          '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xs p-6 text-center space-y-4">' +
+            '<div class="w-12 h-12 rounded-2xl bg-[#1A4B82]/10 text-[#1A4B82] flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-lock"></i></div>' +
+            '<div><h3 class="font-extrabold text-slate-800 text-base">لوحة مسؤول الرصد الميداني</h3><p class="text-xs text-slate-500 mt-1">أدخل الرمز السري (4 أرقام)</p></div>' +
+            '<input id="fieldPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full text-center text-2xl tracking-[0.5em] font-black border-2 border-slate-200 focus:border-[#1A4B82] focus:outline-none rounded-2xl py-3 text-slate-800" />' +
+            '<div id="fieldPinErr" class="text-xs font-bold text-red-600 hidden">الرمز غير صحيح</div>' +
+            '<div class="flex gap-2">' +
+              '<button type="button" id="fieldPinCancel" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold">إلغاء</button>' +
+              '<button type="button" id="fieldPinConfirm" class="flex-1 py-2.5 rounded-xl bg-[#1A4B82] text-white text-xs font-extrabold">دخول</button>' +
+            '</div>' +
           '</div>';
-      })
-      .withFailureHandler(function(err) {
-        body.innerHTML = '<div class="text-red-600 font-bold p-3">خطأ في تحميل المؤشرات: ' + err.message + '</div>';
-      })
-      .getFieldAdminSummary();
-  }
-  (function setupFieldEnglishFix() {
-    var origPlaceholderMap = new WeakMap();
-    var origTextMap = new WeakMap();
-    var isUpdating = false;
-
-    var PLACEHOLDER_DICT = {
-      "أدخل اسم الراصد الميداني": "Enter field observer name",
-      "مثال: 22": "e.g., 22",
-      "مثال: 12": "e.g., 12",
-      "مثال: ماليزي": "e.g., Malaysian",
-      "ملاحظات الراصد...": "Observer notes...",
-      "اكتب نقاط القوة...": "Enter strengths...",
-      "اكتب نقاط التحسين...": "Enter areas for improvement...",
-      "اكتب الإجراء المقترح...": "Enter suggested action...",
-      "أي ملاحظات إضافية...": "Any additional notes..."
-    };
-
-    var PHRASE_DICT = {
-      "لوحة مسؤول الرصد الميداني": "Field Observation Admin Panel",
-      "أدخل رمز الدخول للمتابعة": "Enter access code to continue",
-      "لوحة مؤشرات الرصد الميداني": "Field Observation KPI Dashboard",
-      "جارٍ تحديث مؤشرات الرصد الميداني...": "Updating field observation metrics...",
-      "فتح جدول بيانات الرصد الميداني": "Open Field Observation Sheet",
-      "متوسط الالتزام": "Avg. Compliance",
-      "تصعيدات عاجلة": "Urgent Escalations",
-      "إجمالي الجولات": "Total Rounds",
-      "جولات الرصد (اليوم)": "Observation Rounds (Today)",
-      "بنود عالية الخطورة": "High-Risk Items",
-      "بنود متوسطة الخطورة": "Medium-Risk Items",
-      "التصعيدات": "Escalations",
-      "النقل والحافلات": "Transport & Buses",
-      "الاستقبال والتفويج": "Reception & Dispatch",
-      "الإعاشة والتغذية": "Catering & Nutrition",
-      "المشاعر المقدسة": "Holy Sites (Mashair)",
-      "الخدمات المساندة": "Support Services",
-      "الإعاشة والضيافة": "Catering & Hospitality",
-      "المبيت بمزدلفة": "Muzdalifah Overnight Stay",
-      "اليوم:": "Today:",
-      "السكن والفندق والخيمة": "Accommodation, Hotel & Tent",
-      "النقل والانتقالات": "Transportation & Transfers",
-      "الوصول والاستقبال": "Arrival & Reception",
-      "التفويج والمشاعر": "Crowd Management & Mashair",
-      "الإعاشة والخدمات": "Catering & Services",
-      "المغادرة والوداع": "Departure & Farewell",
-      "إرفاق صورة الشاهد (اختياري)": "Attach photo evidence (optional)",
-      "تم إرفاق صورة الشاهد بنجاح": "Photo evidence attached",
-      "هل يحتاج التقرير إلى تصعيد عاجل؟": "Does this report require urgent escalation?",
-      "نعم، تصعيد عاجل": "Yes, Urgent Escalation",
-      "التالي: الملخص والتصعيد": "Next: Summary & Escalation",
-      "حفظ وإرسال الرصد": "Save & Submit Observation",
-      "جارٍ الحفظ...": "Saving...",
-      "مستوى الخطورة": "Severity Level",
-      "نقاط القوة": "Strengths",
-      "نقاط التحسين": "Areas for Improvement",
-      "الإجراء المقترح": "Suggested Action",
-      "ملاحظات إضافية": "Additional Notes",
-      "لا توجد بيانات": "No data"
-    };
-
-    var EXACT_DICT = {
-      "دخول": "Login",
-      "إلغاء": "Cancel",
-      "المرحلة": "Stage",
-      "الجولات": "Rounds",
-      "الالتزام": "Compliance",
-      "عامة": "General",
-      "عالي": "High",
-      "متوسط": "Medium",
-      "منخفض": "Low",
-      "نعم": "Yes",
-      "لا": "No",
-      "لا ينطبق": "N/A",
-      "السابق": "Previous"
-    };
-
-    var SORTED_PHRASES = Object.keys(PHRASE_DICT).sort(function(a, b) {
-      return b.length - a.length;
-    });
-
-    function isEnglishActive() {
-      if (document.documentElement.dir === "ltr" || document.documentElement.lang === "en") return true;
-      if (document.body && document.body.dir === "ltr") return true;
-      return false;
+        document.body.appendChild(modal);
+        var inp = document.getElementById("fieldPinInput");
+        var err = document.getElementById("fieldPinErr");
+        function checkFieldPin() {
+          if (inp.value === "2026") {
+            sessionStorage.setItem("nozoly_field_admin_ok", "1");
+            modal.classList.add("hidden");
+            inp.value = "";
+            showFieldDashboard();
+          } else {
+            err.classList.remove("hidden");
+            inp.value = "";
+            inp.focus();
+          }
+        }
+        inp.addEventListener("input", function() { err.classList.add("hidden"); if (inp.value.length === 4) checkFieldPin(); });
+        document.getElementById("fieldPinConfirm").onclick = checkFieldPin;
+        document.getElementById("fieldPinCancel").onclick = function() { modal.classList.add("hidden"); inp.value = ""; };
+      }
+      modal.classList.remove("hidden");
+      setTimeout(function() { document.getElementById("fieldPinInput").focus(); }, 50);
     }
 
-    function translateText(orig, toEn) {
-      if (!toEn) return orig;
-      var trimmed = orig.trim();
-      if (!trimmed || !/[\u0600-\u06FF]/.test(trimmed)) return orig;
-
-      if (EXACT_DICT[trimmed]) {
-        return orig.replace(trimmed, EXACT_DICT[trimmed]);
+    function showFieldDashboard() {
+      var dModal = document.getElementById("fieldAdminDashboardModal");
+      if (!dModal) {
+        dModal = document.createElement("div");
+        dModal.id = "fieldAdminDashboardModal";
+        dModal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3";
+        dModal.innerHTML =
+          '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">' +
+            '<div class="bg-[#1A4B82] text-white px-5 py-4 flex items-center justify-between">' +
+              '<div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> لوحة مؤشرات الرصد الميداني</div>' +
+              '<button type="button" onclick="document.getElementById(\'fieldAdminDashboardModal\').classList.add(\'hidden\')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>' +
+            '</div>' +
+            '<div id="fieldDashBody" class="p-4 overflow-y-auto space-y-3 text-xs">جارٍ تحميل البيانات...</div>' +
+          '</div>';
+        document.body.appendChild(dModal);
       }
+      dModal.classList.remove("hidden");
+      var body = document.getElementById("fieldDashBody");
+      body.innerHTML = '<div class="text-center text-slate-500 py-6 font-bold">جارٍ تحديث مؤشرات الرصد الميداني...</div>';
 
-      var result = orig;
-      for (var i = 0; i < SORTED_PHRASES.length; i++) {
-        var arKey = SORTED_PHRASES[i];
-        if (result.indexOf(arKey) !== -1) {
-          result = result.split(arKey).join(PHRASE_DICT[arKey]);
-        }
-      }
-      return result;
+      google.script.run
+        .withSuccessHandler(function(res) {
+          var rows = (res.stages || []).map(function(s) {
+            return '<tr class="border-b border-slate-100">' +
+              '<td class="py-2 px-2 font-bold text-slate-800">' + s.stage + '</td>' +
+              '<td class="py-2 px-2 text-center font-extrabold text-[#1A4B82]">' + s.rounds + '</td>' +
+              '<td class="py-2 px-2 text-center font-extrabold ' + (s.escalations > 0 ? 'text-red-600' : 'text-slate-500') + '">' + s.escalations + '</td>' +
+              '<td class="py-2 px-2 text-center font-bold text-emerald-700">' + s.compliancePct + '%</td>' +
+            '</tr>';
+          }).join("");
+
+          body.innerHTML =
+            '<div class="grid grid-cols-3 gap-2">' +
+              '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-slate-500">إجمالي الجولات</div><div class="text-base font-black text-[#1A4B82] mt-1">' + res.totalRounds + '</div><div class="text-[10px] font-bold text-slate-500 mt-0.5">اليوم: ' + res.todayRounds + '</div></div>' +
+              '<div class="bg-red-50 border border-red-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-red-700">تصعيدات عاجلة</div><div class="text-base font-black text-red-600 mt-1">' + res.urgentEscalations + '</div></div>' +
+              '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-amber-800">بنود عالية الخطورة</div><div class="text-base font-black text-amber-700 mt-1">' + res.highRiskItems + '</div></div>' +
+            '</div>' +
+            (res.sheetUrl ? '<div class="text-left"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#008B9B] hover:underline"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
+            '<div class="border border-slate-200 rounded-2xl overflow-hidden">' +
+              '<table class="w-full text-right border-collapse">' +
+                '<thead class="bg-slate-100 text-slate-600"><tr><th class="py-2 px-2">المرحلة</th><th class="py-2 px-2 text-center">الجولات</th><th class="py-2 px-2 text-center">التصعيدات</th><th class="py-2 px-2 text-center">الالتزام</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table>' +
+            '</div>';
+        })
+        .withFailureHandler(function(err) {
+          body.innerHTML = '<div class="text-red-600 font-bold p-3">خطأ في تحميل المؤشرات: ' + err.message + '</div>';
+        })
+        .getFieldAdminSummary();
     }
 
-    function applyFieldEnglishFix() {
-      if (isUpdating || !document.body) return;
-      isUpdating = true;
-      try {
-        var toEn = isEnglishActive();
+    (function setupFieldEnglishFix() {
+      var origPlaceholderMap = new WeakMap();
+      var origTextMap = new WeakMap();
+      var isUpdating = false;
 
-        var inputs = document.querySelectorAll("input[placeholder], textarea[placeholder]");
-        for (var i = 0; i < inputs.length; i++) {
-          var el = inputs[i];
-          if (!origPlaceholderMap.has(el)) {
-            origPlaceholderMap.set(el, el.getAttribute("placeholder") || "");
-          }
-          var origPh = origPlaceholderMap.get(el);
-          var newPh = toEn ? (PLACEHOLDER_DICT[origPh.trim()] || translateText(origPh, true)) : origPh;
-          if (el.getAttribute("placeholder") !== newPh) {
-            el.setAttribute("placeholder", newPh);
-          }
-        }
+      var PLACEHOLDER_DICT = {
+        "أدخل اسم الراصد الميداني": "Enter field observer name",
+        "مثال: 22": "e.g., 22",
+        "مثال: 12": "e.g., 12",
+        "مثال: ماليزي": "e.g., Malaysian",
+        "ملاحظات الراصد...": "Observer notes...",
+        "اكتب نقاط القوة...": "Enter strengths...",
+        "اكتب نقاط التحسين...": "Enter areas for improvement...",
+        "اكتب الإجراء المقترح...": "Enter suggested action...",
+        "أي ملاحظات إضافية...": "Any additional notes..."
+      };
 
-        var tables = document.querySelectorAll("table");
-        for (var t = 0; t < tables.length; t++) {
-          tables[t].style.textAlign = toEn ? "left" : "right";
-        }
+      var PHRASE_DICT = {
+        "لوحة مسؤول الرصد الميداني": "Field Observation Admin Panel",
+        "أدخل رمز الدخول للمتابعة": "Enter access code to continue",
+        "لوحة مؤشرات الرصد الميداني": "Field Observation KPI Dashboard",
+        "جارٍ تحديث مؤشرات الرصد الميداني...": "Updating field observation metrics...",
+        "فتح جدول بيانات الرصد الميداني": "Open Field Observation Sheet",
+        "متوسط الالتزام": "Avg. Compliance",
+        "تصعيدات عاجلة": "Urgent Escalations",
+        "إجمالي الجولات": "Total Rounds",
+        "جولات الرصد (اليوم)": "Observation Rounds (Today)",
+        "بنود عالية الخطورة": "High-Risk Items",
+        "بنود متوسطة الخطورة": "Medium-Risk Items",
+        "التصعيدات": "Escalations",
+        "النقل والحافلات": "Transport & Buses",
+        "الاستقبال والتفويج": "Reception & Dispatch",
+        "الإعاشة والتغذية": "Catering & Nutrition",
+        "المشاعر المقدسة": "Holy Sites (Mashair)",
+        "الخدمات المساندة": "Support Services",
+        "الإعاشة والضيافة": "Catering & Hospitality",
+        "المبيت بمزدلفة": "Muzdalifah Overnight Stay",
+        "اليوم:": "Today:",
+        "السكن والفندق والخيمة": "Accommodation, Hotel & Tent",
+        "النقل والانتقالات": "Transportation & Transfers",
+        "الوصول والاستقبال": "Arrival & Reception",
+        "التفويج والمشاعر": "Crowd Management & Mashair",
+        "الإعاشة والخدمات": "Catering & Services",
+        "المغادرة والوداع": "Departure & Farewell",
+        "إرفاق صورة الشاهد (اختياري)": "Attach photo evidence (optional)",
+        "تم إرفاق صورة الشاهد بنجاح": "Photo evidence attached",
+        "هل يحتاج تصعيد عاجل؟": "Does it need urgent escalation?",
+        "نعم، تصعيد عاجل": "Yes, Urgent Escalation",
+        "التالي: الملخص والتصعيد": "Next: Summary & Escalation",
+        "حفظ وإرسال الرصد": "Save & Submit Observation",
+        "جارٍ الحفظ...": "Saving...",
+        "مستوى الخطورة (اختياري)": "Risk Level (Optional)",
+        "مستوى الخطورة": "Severity Level",
+        "نقاط القوة": "Strengths",
+        "نقاط التحسين": "Areas for Improvement",
+        "الإجراء المقترح": "Suggested Action",
+        "ملاحظات إضافية": "Additional Notes",
+        "لا توجد بيانات": "No data"
+      };
 
-        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-        var node;
-        while ((node = walker.nextNode())) {
-          var parentTag = node.parentElement ? node.parentElement.tagName : "";
-          if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "TEXTAREA" || parentTag === "INPUT") continue;
-          if (!origTextMap.has(node)) {
-            origTextMap.set(node, node.nodeValue);
-          }
-          var origVal = origTextMap.get(node);
-          var nextVal = translateText(origVal, toEn);
-          if (node.nodeValue !== nextVal) {
-            node.nodeValue = nextVal;
-          }
-        }
-      } finally {
-        isUpdating = false;
-      }
-    }
+      var EXACT_DICT = {
+        "دخول": "Login",
+        "إلغاء": "Cancel",
+        "المرحلة": "Stage",
+        "الجولات": "Rounds",
+        "الالتزام": "Compliance",
+        "عامة": "General",
+        "عالي": "High",
+        "متوسط": "Medium",
+        "منخفض": "Low",
+        "نعم": "Yes",
+        "لا": "No",
+        "لا ينطبق": "N/A",
+        "السابق": "Previous"
+      };
 
-    if (typeof MutationObserver !== "undefined") {
-      new MutationObserver(applyFieldEnglishFix).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["dir", "lang"]
+      var SORTED_PHRASES = Object.keys(PHRASE_DICT).sort(function(a, b) {
+        return b.length - a.length;
       });
-      new MutationObserver(applyFieldEnglishFix).observe(document.body, {
-        childList: true,
-        subtree: true
-      });
-    }
 
-    applyFieldEnglishFix();
-  })();
+      function isEnglishActive() {
+        if (document.documentElement.dir === "ltr" || document.documentElement.lang === "en") return true;
+        if (document.body && document.body.dir === "ltr") return true;
+        return false;
+      }
+
+      function translateText(orig, toEn) {
+        if (!toEn) return orig;
+        var trimmed = orig.trim();
+        if (!trimmed || !/[\u0600-\u06FF]/.test(trimmed)) return orig;
+
+        if (EXACT_DICT[trimmed]) {
+          return orig.replace(trimmed, EXACT_DICT[trimmed]);
+        }
+
+        var result = orig;
+        for (var i = 0; i < SORTED_PHRASES.length; i++) {
+          var arKey = SORTED_PHRASES[i];
+          if (result.indexOf(arKey) !== -1) {
+            result = result.split(arKey).join(PHRASE_DICT[arKey]);
+          }
+        }
+        return result;
+      }
+
+      function applyFieldEnglishFix() {
+        if (isUpdating || !document.body) return;
+        isUpdating = true;
+        try {
+          var toEn = isEnglishActive();
+
+          var inputs = document.querySelectorAll("input[placeholder], textarea[placeholder]");
+          for (var i = 0; i < inputs.length; i++) {
+            var el = inputs[i];
+            if (!origPlaceholderMap.has(el)) {
+              origPlaceholderMap.set(el, el.getAttribute("placeholder") || "");
+            }
+            var origPh = origPlaceholderMap.get(el);
+            var newPh = toEn ? (PLACEHOLDER_DICT[origPh.trim()] || translateText(origPh, true)) : origPh;
+            if (el.getAttribute("placeholder") !== newPh) {
+              el.setAttribute("placeholder", newPh);
+            }
+          }
+
+          var tables = document.querySelectorAll("table");
+          for (var t = 0; t < tables.length; t++) {
+            tables[t].style.textAlign = toEn ? "left" : "right";
+          }
+
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            var parentTag = node.parentElement ? node.parentElement.tagName : "";
+            if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "TEXTAREA" || parentTag === "INPUT") continue;
+            if (!origTextMap.has(node)) {
+              origTextMap.set(node, node.nodeValue);
+            }
+            var origVal = origTextMap.get(node);
+            var nextVal = translateText(origVal, toEn);
+            if (node.nodeValue !== nextVal) {
+              node.nodeValue = nextVal;
+            }
+          }
+        } finally {
+          isUpdating = false;
+        }
+      }
+
+      if (typeof MutationObserver !== "undefined") {
+        new MutationObserver(applyFieldEnglishFix).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["dir", "lang"]
+        });
+        new MutationObserver(applyFieldEnglishFix).observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      applyFieldEnglishFix();
+    })();
   </script>
 </body>
 </html>
