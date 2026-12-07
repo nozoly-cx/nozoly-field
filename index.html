@@ -57,6 +57,7 @@
     }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
@@ -981,43 +982,163 @@
         dModal.id = "fieldAdminDashboardModal";
         dModal.className = "fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3";
         dModal.innerHTML =
-          '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">' +
-            '<div class="bg-[#1A4B82] text-white px-5 py-4 flex items-center justify-between">' +
-              '<div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> لوحة مؤشرات الرصد الميداني</div>' +
-              '<button type="button" onclick="document.getElementById(\'fieldAdminDashboardModal\').classList.add(\'hidden\')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>' +
+          '<div dir="rtl" class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">' +
+            '<div class="bg-[#1A4B82] text-white px-5 py-3.5 flex items-center justify-between gap-2">' +
+              '<div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> لوحة مؤشرات الرصد الميداني وضمان الجودة</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" onclick="showFieldDashboard()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">🔄 تحديث</button>' +
+                '<button type="button" onclick="document.getElementById(\'fieldAdminDashboardModal\').classList.add(\'hidden\')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>' +
+              '</div>' +
             '</div>' +
-            '<div id="fieldDashBody" class="p-4 overflow-y-auto space-y-3 text-xs">جارٍ تحميل البيانات...</div>' +
+            '<div id="fieldDashBody" class="p-4 overflow-y-auto space-y-4 text-xs bg-slate-50">جارٍ تحميل البيانات...</div>' +
           '</div>';
         document.body.appendChild(dModal);
       }
       dModal.classList.remove("hidden");
       var body = document.getElementById("fieldDashBody");
-      body.innerHTML = '<div class="text-center text-slate-500 py-6 font-bold">جارٍ تحديث مؤشرات الرصد الميداني...</div>';
+      body.innerHTML = '<div class="text-center text-slate-500 py-8 font-bold">جارٍ تحديث مؤشرات الرصد الميداني...</div>';
 
       google.script.run
         .withSuccessHandler(function(res) {
-          var rows = (res.stages || []).map(function(s) {
+          var dims = res.dimensions || [];
+          var rc = res.riskCounts || { high: res.highRiskItems || 0, med: 0, low: 0 };
+          var totalRisk = (rc.high || 0) + (rc.med || 0) + (rc.low || 0);
+          var riskPct = function(v) { return totalRisk > 0 ? ((v / totalRisk) * 100).toFixed(1) + "%" : "0.0%"; };
+
+          var dimOkSum = 0, dimNoSum = 0, dimNaSum = 0, dimEvalSum = 0;
+          var dimRows = dims.map(function(d) {
+            dimOkSum += d.ok; dimNoSum += d.no; dimNaSum += d.na; dimEvalSum += d.evaluated;
             return '<tr class="border-b border-slate-100">' +
-              '<td class="py-2 px-2 font-bold text-slate-800">' + s.stage + '</td>' +
-              '<td class="py-2 px-2 text-center font-extrabold text-[#1A4B82]">' + s.rounds + '</td>' +
-              '<td class="py-2 px-2 text-center font-extrabold ' + (s.escalations > 0 ? 'text-red-600' : 'text-slate-500') + '">' + s.escalations + '</td>' +
-              '<td class="py-2 px-2 text-center font-bold text-emerald-700">' + s.compliancePct + '%</td>' +
+              '<td class="py-1.5 px-2 font-bold text-slate-800">' + d.dim + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-emerald-700">' + d.ok + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-red-600">' + d.no + '</td>' +
+              '<td class="py-1.5 px-2 text-center text-slate-500">' + d.na + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold">' + d.evaluated + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-extrabold text-[#1B5E3A]">' + d.pct + '%</td>' +
             '</tr>';
           }).join("");
 
+          var totalStagesRounds = 0, totalStagesEsc = 0;
+          var stageRows = (res.stages || []).map(function(s) {
+            totalStagesRounds += Number(s.rounds || 0);
+            totalStagesEsc += Number(s.escalations || 0);
+            return '<tr class="border-b border-slate-100">' +
+              '<td class="py-1.5 px-2 font-bold text-slate-800">' + s.stage + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-extrabold text-[#1A4B82]">' + s.rounds + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-extrabold ' + (s.escalations > 0 ? 'text-red-600' : 'text-slate-400') + '">' + s.escalations + '</td>' +
+              '<td class="py-1.5 px-2 text-center font-bold text-emerald-700">' + (s.rounds > 0 ? s.compliancePct + '%' : '-') + '</td>' +
+            '</tr>';
+          }).join("");
+
+          var urgentRows = (res.urgentFeed || []).length
+            ? res.urgentFeed.map(function(u) {
+                return '<tr class="border-b border-slate-100">' +
+                  '<td class="py-1.5 px-2 whitespace-nowrap text-slate-600">' + u.timestamp + '</td>' +
+                  '<td class="py-1.5 px-2 font-bold text-slate-800">' + u.observer + '</td>' +
+                  '<td class="py-1.5 px-2 text-center font-bold">' + u.center + '</td>' +
+                  '<td class="py-1.5 px-2 font-bold text-[#1A4B82]">' + u.stage + '</td>' +
+                  '<td class="py-1.5 px-2 text-slate-700">' + u.details + '</td>' +
+                '</tr>';
+              }).join("")
+            : '<tr><td colspan="5" class="py-3 text-center text-slate-400 font-bold">لا توجد حالات تصعيد عاجلة حالياً</td></tr>';
+
           body.innerHTML =
-            '<div class="grid grid-cols-3 gap-2">' +
-              '<div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-slate-500">إجمالي الجولات</div><div class="text-base font-black text-[#1A4B82] mt-1">' + res.totalRounds + '</div><div class="text-[10px] font-bold text-slate-500 mt-0.5">اليوم: ' + res.todayRounds + '</div></div>' +
-              '<div class="bg-red-50 border border-red-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-red-700">تصعيدات عاجلة</div><div class="text-base font-black text-red-600 mt-1">' + res.urgentEscalations + '</div></div>' +
-              '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-center"><div class="text-[11px] text-amber-800">بنود عالية الخطورة</div><div class="text-base font-black text-amber-700 mt-1">' + res.highRiskItems + '</div></div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center">' +
+              '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">إجمالي جولات الرصد</div><div class="text-lg font-black text-[#1A4B82] mt-0.5">' + (res.totalRounds || 0) + '</div><div class="text-[10px] text-slate-400">اليوم: ' + (res.todayRounds || 0) + '</div></div>' +
+              '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">معدل الامتثال العام</div><div class="text-lg font-black text-emerald-700 mt-0.5">' + (res.overallCompliancePct != null ? res.overallCompliancePct + '%' : '-') + '</div></div>' +
+              '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">عناصر غير مطابقة</div><div class="text-lg font-black text-red-600 mt-0.5">' + (res.nonCompliantCount != null ? res.nonCompliantCount : '-') + '</div></div>' +
+              '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-amber-800 font-bold">ملاحظات عالية الخطورة</div><div class="text-lg font-black text-amber-700 mt-0.5">' + (res.highRiskItems || 0) + '</div></div>' +
+              '<div class="bg-red-50 border border-red-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-red-700 font-bold">طلبات التصعيد العاجلة</div><div class="text-lg font-black text-red-600 mt-0.5">' + (res.urgentEscalations || 0) + '</div></div>' +
+              '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">المراكز المشمولة</div><div class="text-lg font-black text-[#008B9B] mt-0.5">' + (res.centersCount != null ? res.centersCount : '-') + '</div></div>' +
             '</div>' +
-            (res.sheetUrl ? '<div class="text-left"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#008B9B] hover:underline"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
-            '<div class="border border-slate-200 rounded-2xl overflow-hidden">' +
-              '<table class="w-full text-right border-collapse">' +
-                '<thead class="bg-slate-100 text-slate-600"><tr><th class="py-2 px-2">المرحلة</th><th class="py-2 px-2 text-center">الجولات</th><th class="py-2 px-2 text-center">التصعيدات</th><th class="py-2 px-2 text-center">الالتزام</th></tr></thead>' +
-                '<tbody>' + rows + '</tbody>' +
-              '</table>' +
+
+            (res.sheetUrl ? '<div class="flex justify-end"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1B5E3A] hover:bg-[#14472c] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
+
+            (dims.length ?
+              '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
+                '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
+                  '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">معدل الامتثال حسب مجالات التقييم (Compliance by Dimension)</div>' +
+                  '<table class="w-full text-right border-collapse text-[11px]">' +
+                    '<thead class="bg-[#217346] text-white"><tr><th class="py-1.5 px-2">المجال</th><th class="py-1.5 px-2 text-center">مطابق</th><th class="py-1.5 px-2 text-center">غير مطابق</th><th class="py-1.5 px-2 text-center">لا ينطبق</th><th class="py-1.5 px-2 text-center">المقيّم</th><th class="py-1.5 px-2 text-center">الامتثال</th></tr></thead>' +
+                    '<tbody>' + dimRows +
+                      '<tr class="bg-slate-100 font-extrabold border-t-2 border-slate-300"><td class="py-1.5 px-2">الإجمالي العام</td><td class="py-1.5 px-2 text-center">' + dimOkSum + '</td><td class="py-1.5 px-2 text-center">' + dimNoSum + '</td><td class="py-1.5 px-2 text-center">' + dimNaSum + '</td><td class="py-1.5 px-2 text-center">' + dimEvalSum + '</td><td class="py-1.5 px-2 text-center">' + (res.overallCompliancePct || 0) + '%</td></tr>' +
+                    '</tbody></table>' +
+                '</div>' +
+                '<div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-col justify-center">' +
+                  '<div class="text-[11px] font-extrabold text-[#1A4B82] mb-2">مقارنة المطابق مقابل غير المطابق حسب المجال</div>' +
+                  '<div style="height:170px; position:relative;"><canvas id="fieldDimChart"></canvas></div>' +
+                '</div>' +
+              '</div>' : '') +
+
+            '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
+              '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
+                '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">توزيع مستويات الخطورة (Risk Levels)</div>' +
+                '<table class="w-full text-right border-collapse text-[11px]">' +
+                  '<thead class="bg-[#217346] text-white"><tr><th class="py-1.5 px-2">مستوى الخطورة</th><th class="py-1.5 px-2 text-center">الملاحظات</th><th class="py-1.5 px-2 text-center">النسبة</th></tr></thead>' +
+                  '<tbody>' +
+                    '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 font-extrabold text-red-600">عالي</td><td class="py-1.5 px-2 text-center font-bold">' + (rc.high || 0) + '</td><td class="py-1.5 px-2 text-center">' + riskPct(rc.high || 0) + '</td></tr>' +
+                    '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 font-extrabold text-amber-600">متوسط</td><td class="py-1.5 px-2 text-center font-bold">' + (rc.med || 0) + '</td><td class="py-1.5 px-2 text-center">' + riskPct(rc.med || 0) + '</td></tr>' +
+                    '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 font-extrabold text-emerald-700">منخفض</td><td class="py-1.5 px-2 text-center font-bold">' + (rc.low || 0) + '</td><td class="py-1.5 px-2 text-center">' + riskPct(rc.low || 0) + '</td></tr>' +
+                    '<tr class="bg-slate-100 font-extrabold"><td class="py-1.5 px-2">المجموع</td><td class="py-1.5 px-2 text-center">' + totalRisk + '</td><td class="py-1.5 px-2 text-center">100.0%</td></tr>' +
+                  '</tbody></table>' +
+              '</div>' +
+              '<div class="bg-white border border-slate-200 rounded-2xl p-3 flex flex-col justify-center">' +
+                '<div class="text-[11px] font-extrabold text-[#1A4B82] mb-2">توزيع الملاحظات حسب مستوى الخطورة</div>' +
+                '<div style="height:160px; position:relative;"><canvas id="fieldRiskChart"></canvas></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
+              '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">رصد مراحل رحلة الحاج الـ 12 (Observations by Stage)</div>' +
+              '<div class="max-h-52 overflow-y-auto">' +
+                '<table class="w-full text-right border-collapse text-[11px]">' +
+                  '<thead class="bg-[#217346] text-white sticky top-0"><tr><th class="py-1.5 px-2">مرحلة الرحلة</th><th class="py-1.5 px-2 text-center">جولات الرصد</th><th class="py-1.5 px-2 text-center">طلبات التصعيد</th><th class="py-1.5 px-2 text-center">الالتزام</th></tr></thead>' +
+                  '<tbody>' + stageRows +
+                    '<tr class="bg-slate-100 font-extrabold border-t-2 border-slate-300"><td class="py-1.5 px-2">المجموع الكلي</td><td class="py-1.5 px-2 text-center">' + totalStagesRounds + '</td><td class="py-1.5 px-2 text-center text-red-600">' + totalStagesEsc + '</td><td class="py-1.5 px-2 text-center">' + (res.overallCompliancePct != null ? res.overallCompliancePct + '%' : '-') + '</td></tr>' +
+                  '</tbody></table>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
+              '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">⚠️ سجل حالات التصعيد الميداني العاجلة (Live Urgent Escalations Feed)</div>' +
+              '<div class="max-h-48 overflow-y-auto">' +
+                '<table class="w-full text-right border-collapse text-[11px]">' +
+                  '<thead class="bg-[#217346] text-white sticky top-0"><tr><th class="py-1.5 px-2">التاريخ والوقت</th><th class="py-1.5 px-2">المراقب</th><th class="py-1.5 px-2 text-center">المركز</th><th class="py-1.5 px-2">المرحلة</th><th class="py-1.5 px-2">مجالات التحسين والإجراء المقترح</th></tr></thead>' +
+                  '<tbody>' + urgentRows + '</tbody>' +
+                '</table>' +
+              '</div>' +
             '</div>';
+
+          if (typeof Chart !== "undefined") {
+            if (window._fieldDimChart) window._fieldDimChart.destroy();
+            var dimCtx = document.getElementById("fieldDimChart");
+            if (dimCtx && dims.length) {
+              window._fieldDimChart = new Chart(dimCtx, {
+                type: "bar",
+                data: {
+                  labels: dims.map(function(d) { return d.dim; }),
+                  datasets: [
+                    { label: "مطابق", data: dims.map(function(d) { return d.ok; }), backgroundColor: "#1B5E3A", borderRadius: 4 },
+                    { label: "غير مطابق", data: dims.map(function(d) { return d.no; }), backgroundColor: "#DC2626", borderRadius: 4 }
+                  ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
+              });
+            }
+
+            if (window._fieldRiskChart) window._fieldRiskChart.destroy();
+            var riskCtx = document.getElementById("fieldRiskChart");
+            if (riskCtx) {
+              window._fieldRiskChart = new Chart(riskCtx, {
+                type: "doughnut",
+                data: {
+                  labels: ["عالي", "متوسط", "منخفض"],
+                  datasets: [{ data: [rc.high || 0, rc.med || 0, rc.low || 0], backgroundColor: ["#DC2626", "#F59E0B", "#16A34A"] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" } } }
+              });
+            }
+          }
         })
         .withFailureHandler(function(err) {
           body.innerHTML = '<div class="text-red-600 font-bold p-3">خطأ في تحميل المؤشرات: ' + err.message + '</div>';
