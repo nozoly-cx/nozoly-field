@@ -1014,7 +1014,7 @@
               '<td class="py-1.5 px-2 text-center font-bold text-red-600">' + d.no + '</td>' +
               '<td class="py-1.5 px-2 text-center text-slate-500">' + d.na + '</td>' +
               '<td class="py-1.5 px-2 text-center font-bold">' + d.evaluated + '</td>' +
-              '<td class="py-1.5 px-2 text-center font-extrabold text-[#1B5E3A]">' + d.pct + '%</td>' +
+              '<td class="py-1.5 px-2 text-center font-extrabold text-[#1A4B82]">' + d.pct + '%</td>' +
             '</tr>';
           }).join("");
 
@@ -1052,14 +1052,14 @@
               '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">المراكز المشمولة</div><div class="text-lg font-black text-[#008B9B] mt-0.5">' + (res.centersCount != null ? res.centersCount : '-') + '</div></div>' +
             '</div>' +
 
-            (res.sheetUrl ? '<div class="flex justify-end"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1B5E3A] hover:bg-[#14472c] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
+            (res.sheetUrl ? '<div class="flex justify-end"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1A4B82] hover:bg-[#103158] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
 
             (dims.length ?
               '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
                 '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
-                  '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">معدل الامتثال حسب مجالات التقييم (Compliance by Dimension)</div>' +
+                  '<div class="bg-[#1A4B82] text-white font-extrabold px-3 py-2 text-[11px]">معدل الامتثال حسب مجالات التقييم (Compliance by Dimension)</div>' +
                   '<table class="w-full text-right border-collapse text-[11px]">' +
-                    '<thead class="bg-[#217346] text-white"><tr><th class="py-1.5 px-2">المجال</th><th class="py-1.5 px-2 text-center">مطابق</th><th class="py-1.5 px-2 text-center">غير مطابق</th><th class="py-1.5 px-2 text-center">لا ينطبق</th><th class="py-1.5 px-2 text-center">المقيّم</th><th class="py-1.5 px-2 text-center">الامتثال</th></tr></thead>' +
+                    '<thead class="bg-[#008B9B] text-white"><tr><th class="py-1.5 px-2">المجال</th><th class="py-1.5 px-2 text-center">مطابق</th><th class="py-1.5 px-2 text-center">غير مطابق</th><th class="py-1.5 px-2 text-center">لا ينطبق</th><th class="py-1.5 px-2 text-center">المقيّم</th><th class="py-1.5 px-2 text-center">الامتثال</th></tr></thead>' +
                     '<tbody>' + dimRows +
                       '<tr class="bg-slate-100 font-extrabold border-t-2 border-slate-300"><td class="py-1.5 px-2">الإجمالي العام</td><td class="py-1.5 px-2 text-center">' + dimOkSum + '</td><td class="py-1.5 px-2 text-center">' + dimNoSum + '</td><td class="py-1.5 px-2 text-center">' + dimNaSum + '</td><td class="py-1.5 px-2 text-center">' + dimEvalSum + '</td><td class="py-1.5 px-2 text-center">' + (res.overallCompliancePct || 0) + '%</td></tr>' +
                     '</tbody></table>' +
@@ -1072,9 +1072,9 @@
 
             '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
               '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
-                '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">توزيع مستويات الخطورة (Risk Levels)</div>' +
+                '<div class="bg-[#1A4B82] text-white font-extrabold px-3 py-2 text-[11px]">توزيع مستويات الخطورة (Risk Levels)</div>' +
                 '<table class="w-full text-right border-collapse text-[11px]">' +
-                  '<thead class="bg-[#217346] text-white"><tr><th class="py-1.5 px-2">مستوى الخطورة</th><th class="py-1.5 px-2 text-center">الملاحظات</th><th class="py-1.5 px-2 text-center">النسبة</th></tr></thead>' +
+                  '<thead class="bg-[#008B9B] text-white"><tr><th class="py-1.5 px-2">مستوى الخطورة</th><th class="py-1.5 px-2 text-center">الملاحظات</th><th class="py-1.5 px-2 text-center">النسبة</th></tr></thead>' +
                   '<tbody>' +
                     '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 font-extrabold text-red-600">عالي</td><td class="py-1.5 px-2 text-center font-bold">' + (rc.high || 0) + '</td><td class="py-1.5 px-2 text-center">' + riskPct(rc.high || 0) + '</td></tr>' +
                     '<tr class="border-b border-slate-100"><td class="py-1.5 px-2 font-extrabold text-amber-600">متوسط</td><td class="py-1.5 px-2 text-center font-bold">' + (rc.med || 0) + '</td><td class="py-1.5 px-2 text-center">' + riskPct(rc.med || 0) + '</td></tr>' +
@@ -1089,10 +1089,10 @@
             '</div>' +
 
             '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
-              '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">رصد مراحل رحلة الحاج الـ 12 (Observations by Stage)</div>' +
+              '<div class="bg-[#1A4B82] text-white font-extrabold px-3 py-2 text-[11px]">رصد مراحل رحلة الحاج الـ 12 (Observations by Stage)</div>' +
               '<div class="max-h-52 overflow-y-auto">' +
                 '<table class="w-full text-right border-collapse text-[11px]">' +
-                  '<thead class="bg-[#217346] text-white sticky top-0"><tr><th class="py-1.5 px-2">مرحلة الرحلة</th><th class="py-1.5 px-2 text-center">جولات الرصد</th><th class="py-1.5 px-2 text-center">طلبات التصعيد</th><th class="py-1.5 px-2 text-center">الالتزام</th></tr></thead>' +
+                  '<thead class="bg-[#008B9B] text-white sticky top-0"><tr><th class="py-1.5 px-2">مرحلة الرحلة</th><th class="py-1.5 px-2 text-center">جولات الرصد</th><th class="py-1.5 px-2 text-center">طلبات التصعيد</th><th class="py-1.5 px-2 text-center">الالتزام</th></tr></thead>' +
                   '<tbody>' + stageRows +
                     '<tr class="bg-slate-100 font-extrabold border-t-2 border-slate-300"><td class="py-1.5 px-2">المجموع الكلي</td><td class="py-1.5 px-2 text-center">' + totalStagesRounds + '</td><td class="py-1.5 px-2 text-center text-red-600">' + totalStagesEsc + '</td><td class="py-1.5 px-2 text-center">' + (res.overallCompliancePct != null ? res.overallCompliancePct + '%' : '-') + '</td></tr>' +
                   '</tbody></table>' +
@@ -1100,10 +1100,10 @@
             '</div>' +
 
             '<div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">' +
-              '<div class="bg-[#1B5E3A] text-white font-extrabold px-3 py-2 text-[11px]">⚠️ سجل حالات التصعيد الميداني العاجلة (Live Urgent Escalations Feed)</div>' +
+              '<div class="bg-[#1A4B82] text-white font-extrabold px-3 py-2 text-[11px]">⚠️ سجل حالات التصعيد الميداني العاجلة (Live Urgent Escalations Feed)</div>' +
               '<div class="max-h-48 overflow-y-auto">' +
                 '<table class="w-full text-right border-collapse text-[11px]">' +
-                  '<thead class="bg-[#217346] text-white sticky top-0"><tr><th class="py-1.5 px-2">التاريخ والوقت</th><th class="py-1.5 px-2">المراقب</th><th class="py-1.5 px-2 text-center">المركز</th><th class="py-1.5 px-2">المرحلة</th><th class="py-1.5 px-2">مجالات التحسين والإجراء المقترح</th></tr></thead>' +
+                  '<thead class="bg-[#008B9B] text-white sticky top-0"><tr><th class="py-1.5 px-2">التاريخ والوقت</th><th class="py-1.5 px-2">المراقب</th><th class="py-1.5 px-2 text-center">المركز</th><th class="py-1.5 px-2">المرحلة</th><th class="py-1.5 px-2">مجالات التحسين والإجراء المقترح</th></tr></thead>' +
                   '<tbody>' + urgentRows + '</tbody>' +
                 '</table>' +
               '</div>' +
@@ -1118,7 +1118,7 @@
                 data: {
                   labels: dims.map(function(d) { return d.dim; }),
                   datasets: [
-                    { label: "مطابق", data: dims.map(function(d) { return d.ok; }), backgroundColor: "#1B5E3A", borderRadius: 4 },
+                    { label: "مطابق", data: dims.map(function(d) { return d.ok; }), backgroundColor: "#1A4B82", borderRadius: 4 },
                     { label: "غير مطابق", data: dims.map(function(d) { return d.no; }), backgroundColor: "#DC2626", borderRadius: 4 }
                   ]
                 },
