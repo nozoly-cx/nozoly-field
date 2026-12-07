@@ -266,7 +266,7 @@
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="field-icon-badge bg-blue-50 text-[#1A4B82]"><i class="fa-solid fa-location-dot"></i></span>
             <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS)</div>
+              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS) <span class="text-red-500">*</span></div>
               <div id="gpsStatusText" class="text-[11px] font-bold text-slate-500 truncate">جارٍ تحديد الموقع تلقائياً...</div>
             </div>
           </div>
@@ -446,7 +446,7 @@
       if (adm) adm.textContent = ar ? "لوحة المسؤول" : "Admin Panel";
       refreshStageSelectLabels();
       var gpsTitle = document.getElementById("lblGps");
-      if (gpsTitle) gpsTitle.textContent = ar ? "الموقع الجغرافي (GPS)" : "GPS Location";
+      if (gpsTitle) gpsTitle.innerHTML = ar ? 'الموقع الجغرافي (GPS) <span class="text-red-500">*</span>' : 'GPS Location <span class="text-red-500">*</span>';
       var gpsBtn = document.getElementById("gpsRefreshTxt");
       if (gpsBtn) gpsBtn.textContent = ar ? "تحديث" : "Refresh";
       var gpsSt = document.getElementById("gpsStatusText");
@@ -688,12 +688,15 @@
     }
 
     function submitObservation() {
-      if (!state.escalation) {
-        alert((state.lang === "ar") ? "يرجى تحديد هل يحتاج تصعيد عاجل (نعم أو لا) قبل الإرسال." : "Please select whether it needs urgent escalation (Yes or No) before submitting.");
-        var escEl = document.getElementById("escYes");
-        if (escEl) escEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
+      if (!state.gpsLocation || state.gpsLocation.indexOf("http") !== 0) {
+  alert((state.lang === "ar")
+    ? "يجب التقاط الموقع الجغرافي (GPS) أولاً قبل حفظ وإرسال الرصد الميداني."
+    : "GPS location is required before saving and submitting the observation.");
+  if (typeof captureObserverGPS === "function") captureObserverGPS(true);
+  var gpsEl = document.getElementById("gpsStatusText");
+  if (gpsEl) gpsEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  return;
+}
       var btn = document.getElementById("btnSubmit");
       if (btn.disabled) return;
       btn.disabled = true;
@@ -892,7 +895,7 @@
       }
 
       function onFinalError(err) {
-        if (!state.gpsLocation) state.gpsLocation = "غير متاح (محجوب من المتصفح)";
+        state.gpsLocation = "";
         var msgAr = "تعذر الالتقاط التلقائي (يمكنك الإرسال أو الضغط على تحديث)";
         var msgEn = "Location unavailable (you can still submit or tap refresh)";
 
@@ -986,7 +989,7 @@
             '<div class="bg-[#1A4B82] text-white px-5 py-3.5 flex items-center justify-between gap-2">' +
               '<div class="font-extrabold text-sm flex items-center gap-2"><i class="fa-solid fa-chart-pie text-amber-300"></i> لوحة مؤشرات الرصد الميداني وضمان الجودة</div>' +
               '<div class="flex items-center gap-2">' +
-                '<button type="button" onclick="showFieldDashboard()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">🔄 تحديث</button>' +
+                '<button type="button" onclick="showFieldDashboard()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-arrows-rotate text-cyan-200"></i><span>تحديث</span></button>' +
                 '<button type="button" onclick="document.getElementById(\'fieldAdminDashboardModal\').classList.add(\'hidden\')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>' +
               '</div>' +
             '</div>' +
