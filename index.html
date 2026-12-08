@@ -1036,7 +1036,7 @@
           var urgentRows = (res.urgentFeed || []).length
             ? res.urgentFeed.map(function(u) {
                 return '<tr class="border-b border-slate-100">' +
-                  '<td class="py-1.5 px-2 whitespace-nowrap text-slate-600">' + u.timestamp + '</td>' +
+                  '<td class="py-1.5 px-2 whitespace-nowrap text-slate-600">' + (u.timestamp || u.date || u.time || u.dateTime || '-') + '</td>' +
                   '<td class="py-1.5 px-2 font-bold text-slate-800">' + u.observer + '</td>' +
                   '<td class="py-1.5 px-2 text-center font-bold">' + u.center + '</td>' +
                   '<td class="py-1.5 px-2 font-bold text-[#1A4B82]">' + u.stage + '</td>' +
