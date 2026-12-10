@@ -409,12 +409,14 @@
       };
     }
 
-    function toggleLang() {
+   function toggleLang() {
       state.lang = (state.lang === "ar") ? "en" : "ar";
       document.getElementById("htmlRoot").dir = (state.lang === "ar") ? "rtl" : "ltr";
       document.getElementById("langToggleTxt").textContent = (state.lang === "ar") ? "English" : "العربية";
       applyLangUI();
       if (state.tab === "new" && state.step === 2) renderItems();
+      var dModal = document.getElementById("fieldAdminDashboardModal");
+      if (dModal && !dModal.classList.contains("hidden")) showFieldDashboard();
     }
 
     function applyLangUI() {
@@ -1119,10 +1121,10 @@
               window._fieldDimChart = new Chart(dimCtx, {
                 type: "bar",
                 data: {
-                  labels: dims.map(function(d) { return d.dim; }),
+                 labels: dims.map(function(d) { return tDim(d.dim); }),
                   datasets: [
-                    { label: "نعم", data: dims.map(function(d) { return d.ok; }), backgroundColor: "#1A4B82", borderRadius: 4 },
-                    { label: "لا", data: dims.map(function(d) { return d.no; }), backgroundColor: "#DC2626", borderRadius: 4 }
+                    { label: (state.lang === "en" ? "Yes" : "نعم"), data: dims.map(function(d) { return d.ok; }), backgroundColor: "#1A4B82", borderRadius: 4 },
+                    { label: (state.lang === "en" ? "No" : "لا"), data: dims.map(function(d) { return d.no; }), backgroundColor: "#DC2626", borderRadius: 4 }
                   ]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true } } }
@@ -1135,7 +1137,7 @@
               window._fieldRiskChart = new Chart(riskCtx, {
                 type: "doughnut",
                 data: {
-                  labels: ["عالي", "متوسط", "منخفض"],
+                 labels: (state.lang === "en" ? ["High", "Medium", "Low"] : ["عالي", "متوسط", "منخفض"]),
                   datasets: [{ data: [rc.high || 0, rc.med || 0, rc.low || 0], backgroundColor: ["#DC2626", "#F59E0B", "#16A34A"] }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "right" } } }
@@ -1167,11 +1169,47 @@
       };
 
       var PHRASE_DICT = {
+        "لوحة مؤشرات الرصد الميداني وضمان الجودة": "Field Observation & Quality Assurance Dashboard",
         "لوحة مسؤول الرصد الميداني": "Field Observation Admin Panel",
+        "أدخل الرمز السري (4 أرقام)": "Enter PIN code (4 digits)",
         "أدخل رمز الدخول للمتابعة": "Enter access code to continue",
+        "الرمز غير صحيح": "Incorrect PIN code",
         "لوحة مؤشرات الرصد الميداني": "Field Observation KPI Dashboard",
         "جارٍ تحديث مؤشرات الرصد الميداني...": "Updating field observation metrics...",
+        "جارٍ تحميل معايير وبنود الرصد من الشيت...": "Loading observation criteria from sheet...",
+        "جارٍ تحميل البيانات...": "Loading data...",
         "فتح جدول بيانات الرصد الميداني": "Open Field Observation Sheet",
+        "باركود التطبيق (QR)": "App QR Code",
+        "باركود تطبيق الرصد الميداني": "Field App QR Code",
+        "امسح الرمز بكاميرا الجوال لفتح التطبيق مباشرة للراصدين": "Scan with your phone camera to open the app directly for observers",
+        "نسخ رابط التطبيق": "Copy App Link",
+        "تم نسخ الرابط": "Link Copied",
+        "إجمالي جولات الرصد": "Total Observation Rounds",
+        "معدل الالتزام العام": "Overall Compliance Rate",
+        "بنود تحتاج معالجة": "Items Needing Action",
+        "ملاحظات عالية الخطورة": "High-Risk Observations",
+        "طلبات التصعيد العاجلة": "Urgent Escalation Requests",
+        "المراكز المرصودة": "Observed Centers",
+        "الالتزام بالجودة حسب مجالات التقييم (Compliance by Dimension)": "Compliance by Dimension",
+        "مقارنة (نعم) مقابل (لا) حسب المجال": "Yes vs. No Comparison by Dimension",
+        "توزيع مستويات الخطورة (جميع الملاحظات)": "Risk Level Distribution (All Observations)",
+        "توزيع الملاحظات حسب مستوى الخطورة": "Observations by Risk Level",
+        "رصد مراحل رحلة الحاج الـ 12 (Observations by Stage)": "Observations by Stage (12 Stages)",
+        "⚠️ سجل حالات التصعيد الميداني العاجلة (Live Urgent Escalations Feed)": "⚠️ Live Urgent Escalations Feed",
+        "مجالات التحسين والإجراء المقترح": "Areas for Improvement & Suggested Action",
+        "لا توجد حالات تصعيد عاجلة حالياً": "No urgent escalations at the moment",
+        "يوم النحر وجمرة العقبة والهدى والحلق": "Day of Nahr, Jamarat Al-Aqabah, Hady & Halq",
+        "طواف الإفاضة وسعي الحج": "Tawaf Al-Ifadah & Hajj Sa'i",
+        "أيام التشريق والجمرات": "Days of Tashreeq & Jamarat",
+        "المغادرة وطواف الوداع": "Departure & Farewell Tawaf",
+        "منى و يوم التروية": "Mina & Day of Tarwiyah",
+        "المجال": "Dimension",
+        "المقيّم": "Evaluated",
+        "الإجمالي العام": "Grand Total",
+        "المجموع الكلي": "Grand Total",
+        "مرحلة الرحلة": "Journey Stage",
+        "جولات الرصد": "Observation Rounds",
+        "التاريخ والوقت": "Date & Time",
         "متوسط الالتزام": "Avg. Compliance",
         "تصعيدات عاجلة": "Urgent Escalations",
         "إجمالي الجولات": "Total Rounds",
@@ -1206,15 +1244,24 @@
         "نقاط التحسين": "Areas for Improvement",
         "الإجراء المقترح": "Suggested Action",
         "ملاحظات إضافية": "Additional Notes",
+        "خطأ في تحميل المؤشرات:": "Error loading metrics:",
+        "خطأ في تحميل المعايير:": "Error loading criteria:",
         "لا توجد بيانات": "No data"
       };
 
       var EXACT_DICT = {
+        "تحديث": "Refresh",
         "دخول": "Login",
         "إلغاء": "Cancel",
         "المرحلة": "Stage",
         "الجولات": "Rounds",
         "الالتزام": "Compliance",
+        "الملاحظات": "Observations",
+        "النسبة": "Percentage",
+        "المجموع": "Total",
+        "المراقب": "Observer",
+        "المركز": "Center",
+        "عرفة": "Arafat",
         "عامة": "General",
         "عالي": "High",
         "متوسط": "Medium",
