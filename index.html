@@ -1057,7 +1057,7 @@
               '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">المراكز المرصودة</div><div class="text-lg font-black text-[#008B9B] mt-0.5">' + (res.centersCount != null ? res.centersCount : '-') + '</div></div>' +
             '</div>' +
 
-            (res.sheetUrl ? '<div class="flex justify-end"><a href="' + res.sheetUrl + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1A4B82] hover:bg-[#103158] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
+            (res.sheetUrl ? '<div class="flex justify-end"><a href="' + (res.sheetUrl.split('#')[0] + '#gid=1909491969') + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1A4B82] hover:bg-[#103158] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
 
             (dims.length ?
               '<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">' +
