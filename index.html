@@ -1048,13 +1048,12 @@
             : '<tr><td colspan="5" class="py-3 text-center text-slate-400 font-bold">لا توجد حالات تصعيد عاجلة حالياً</td></tr>';
 
           body.innerHTML =
-            '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center">' +
+            '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-center">' +
               '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">إجمالي جولات الرصد</div><div class="text-lg font-black text-[#1A4B82] mt-0.5">' + (res.totalRounds || 0) + '</div><div class="text-[11px] font-extrabold text-[#1A4B82] bg-slate-100 rounded-md px-2 py-0.5 mt-1 inline-block">اليوم: ' + (res.todayRounds || 0) + '</div></div>' +
               '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">معدل الالتزام العام</div><div class="text-lg font-black text-emerald-700 mt-0.5">' + (res.overallCompliancePct != null ? res.overallCompliancePct + '%' : '-') + '</div></div>' +
               '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">بنود تحتاج معالجة</div><div class="text-lg font-black text-red-600 mt-0.5">' + (res.nonCompliantCount != null ? res.nonCompliantCount : '-') + '</div></div>' +
               '<div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-amber-800 font-bold">ملاحظات عالية الخطورة</div><div class="text-lg font-black text-amber-700 mt-0.5">' + (res.highRiskItems || 0) + '</div></div>' +
               '<div class="bg-red-50 border border-red-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-red-700 font-bold">طلبات التصعيد العاجلة</div><div class="text-lg font-black text-red-600 mt-0.5">' + (res.urgentEscalations || 0) + '</div></div>' +
-              '<div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm"><div class="text-[10px] text-slate-500 font-bold">المراكز المرصودة</div><div class="text-lg font-black text-[#008B9B] mt-0.5">' + (res.centersCount != null ? res.centersCount : '-') + '</div></div>' +
             '</div>' +
 
             (res.sheetUrl ? '<div class="flex justify-end"><a href="' + (res.sheetUrl.split('#')[0] + '#gid=1909491969') + '" target="_blank" class="inline-flex items-center gap-1.5 bg-[#1A4B82] hover:bg-[#103158] text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl transition"><i class="fa-solid fa-table"></i> فتح جدول بيانات الرصد الميداني</a></div>' : '') +
@@ -1189,7 +1188,6 @@
         "بنود تحتاج معالجة": "Items Needing Action",
         "ملاحظات عالية الخطورة": "High-Risk Observations",
         "طلبات التصعيد العاجلة": "Urgent Escalation Requests",
-        "المراكز المرصودة": "Observed Centers",
         "الالتزام بالجودة حسب مجالات التقييم (Compliance by Dimension)": "Compliance by Dimension",
         "مقارنة (نعم) مقابل (لا) حسب المجال": "Yes vs. No Comparison by Dimension",
         "توزيع مستويات الخطورة (جميع الملاحظات)": "Risk Level Distribution (All Observations)",
