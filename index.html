@@ -179,7 +179,7 @@
         <div>
           <label class="flex items-center gap-2 text-xs font-extrabold text-slate-700 mb-1.5">
             <span class="field-icon-badge bg-emerald-50 text-emerald-600"><i class="fa-solid fa-earth-asia"></i></span>
-            <span id="lblNat">الجنسية *</span>
+            <span id="lblNat">جنسية الحاج*</span>
           </label>
           <input type="text" id="nationalityInput" placeholder="مثال: ماليزي"
             class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-[#1A4B82]">
@@ -653,18 +653,21 @@
     }
 
     function goToStep3() {
-      var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
-      for (var i = 0; i < items.length; i++) {
-        var ans = state.answers[items[i].itemNumber];
-        if (!ans || !ans.evaluation) {
-          var err = document.getElementById("err2");
-          err.textContent = (state.lang === "ar") ? "يرجى تقييم جميع البنود قبل الانتقال للملخص." : "Please evaluate all items first.";
-          err.classList.remove("hidden");
-          var el = document.getElementById("itemCard_" + items[i].itemNumber);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-        var oldInlineAlert = document.getElementById("highRiskAlert_" + items[i].itemNumber);
+  var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
+  var firstMissingEl = null;
+
+  for (var i = 0; i < items.length; i++) {
+    var ans = state.answers[items[i].itemNumber] || {};
+    if (!ans.result) {
+      var err = document.getElementById("err2");
+      err.textContent = (state.lang === "ar") ? "يرجى تقييم جميع البنود قبل الانتقال للملخص." : "Please evaluate all items before continuing.";
+      err.classList.remove("hidden");
+      var el = document.getElementById("itemCard_" + items[i].itemNumber);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    var oldInlineAlert = document.getElementById("highRiskAlert_" + items[i].itemNumber);
     if (oldInlineAlert) oldInlineAlert.remove();
 
     if (ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
@@ -679,18 +682,23 @@
             : "For high-risk items, please add a note or attach photo evidence.") +
           '</span>';
         elH.appendChild(alertDiv);
-        elH.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (!firstMissingEl) firstMissingEl = elH;
       }
-      document.getElementById("err2").classList.add("hidden");
-      return;
     }
-      }
-      document.getElementById("err2").classList.add("hidden");
-      document.getElementById("step2Section").classList.add("hidden");
-      document.getElementById("step3Section").classList.remove("hidden");
-      updateProgress(3);
-      window.scrollTo(0, 0);
-    }
+  }
+
+  if (firstMissingEl) {
+    document.getElementById("err2").classList.add("hidden");
+    firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  document.getElementById("err2").classList.add("hidden");
+  document.getElementById("step2Section").classList.add("hidden");
+  document.getElementById("step3Section").classList.remove("hidden");
+  updateProgress(3);
+  window.scrollTo(0, 0);
+}
 
     function setEscalation(val, skipSave) {
       state.escalation = val;
