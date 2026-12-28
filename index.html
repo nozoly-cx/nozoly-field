@@ -115,7 +115,7 @@
     <!-- شريط التقدم -->
     <div id="progressWrapper" class="bg-[#0F2D52] px-4 py-2 border-t border-white/10">
       <div class="max-w-2xl mx-auto flex items-center justify-between text-[11px] text-cyan-100 mb-1.5">
-        <span id="stepText">الخطوة 1 من 3: البيانات الأساسية للرصد</span>
+        <span id="stepText">الخطوة 1 من 3: البيانات التعريفية للجولة</span>
         <span id="stepPct" class="bg-[#008B9B]/50 text-white px-2 py-0.5 rounded font-bold border border-cyan-300/30">0%</span>
       </div>
       <div class="max-w-2xl mx-auto w-full bg-white/15 h-2 rounded-full overflow-hidden">
@@ -140,7 +140,7 @@
             <span class="w-8 h-8 rounded-xl bg-[#EBF2FA] text-[#1A4B82] inline-flex items-center justify-center">
               <i class="fa-solid fa-clipboard-user"></i>
             </span>
-            <span id="lblBasicTitle">البيانات الأساسية للرصد الميداني</span>
+            <span id="lblBasicTitle">البيانات التعريفية للجولة</span>
           </h2>
           <span class="text-xs font-bold bg-[#EBF2FA] text-[#1A4B82] px-3 py-1 rounded-lg flex items-center gap-1.5">
             <i class="fa-regular fa-calendar text-[#008B9B]"></i>
@@ -194,7 +194,19 @@
             class="w-full border-2 border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-[#1A4B82]">
           </select>
         </div>
-
+        <!-- الموقع الجغرافي (GPS) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="field-icon-badge bg-blue-50 text-[#1A4B82]"><i class="fa-solid fa-location-dot"></i></span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS) <span class="text-red-500">*</span></div>
+              <div id="gpsStatusText" class="text-[11px] font-bold text-slate-500 truncate">جارٍ تحديد الموقع تلقائياً...</div>
+            </div>
+          </div>
+          <button type="button" onclick="captureObserverGPS(true)" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-[#1A4B82] text-[11px] font-extrabold px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-crosshairs ml-1"></i> <span id="gpsRefreshTxt">تحديث</span>
+          </button>
+        </div>
         <div id="err1" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-bold p-3 rounded-xl"></div>
 
         <button type="button" onclick="goToStep2()"
@@ -259,20 +271,6 @@
             </label>
             <textarea id="extraInput" rows="2" class="w-full border-2 border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:border-[#008B9B]"></textarea>
           </div>
-        </div>
-
-        <!-- الموقع الجغرافي (GPS) -->
-        <div class="card-box p-4 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="field-icon-badge bg-blue-50 text-[#1A4B82]"><i class="fa-solid fa-location-dot"></i></span>
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-700" id="lblGps">الموقع الجغرافي (GPS) <span class="text-red-500">*</span></div>
-              <div id="gpsStatusText" class="text-[11px] font-bold text-slate-500 truncate">جارٍ تحديد الموقع تلقائياً...</div>
-            </div>
-          </div>
-          <button type="button" onclick="captureObserverGPS(true)" class="shrink-0 bg-white hover:bg-slate-100 border border-slate-300 text-[#1A4B82] text-[11px] font-extrabold px-3 py-1.5 rounded-lg">
-            <i class="fa-solid fa-crosshairs ml-1"></i> <span id="gpsRefreshTxt">تحديث</span>
-          </button>
         </div>
 
         <div class="card-box p-5 space-y-3">
@@ -422,11 +420,11 @@
     function applyLangUI() {
       var ar = (state.lang === "ar");
       document.getElementById("hdrSub").textContent = ar ? "منظومة الرصد الميداني وضبط الجودة" : "Field Observation & Quality Control";
-      document.getElementById("lblBasicTitle").textContent = ar ? "البيانات الأساسية للرصد الميداني" : "Basic Observation Details";
+      document.getElementById("lblBasicTitle").textContent = ar ? "البيانات التعريفية للجولة" : "Observation Setup";
       document.getElementById("lblObserver").textContent = ar ? "اسم الراصد *" : "Observer Name *";
       document.getElementById("lblCenter").textContent = ar ? "رقم المركز *" : "Center Number *";
       document.getElementById("lblGroup").textContent = ar ? "رقم الفوج *" : "Group Number *";
-      document.getElementById("lblNat").textContent = ar ? "الجنسية *" : "Nationality *";
+      document.getElementById("lblNat").textContent = ar ? "جنسية الحاج *" : "Pilgrim Nationality *";
       document.getElementById("lblStage").textContent = ar ? "المرحلة *" : "Stage *";
       document.getElementById("btnStartTxt").textContent = ar ? "بدء الرصد الميداني" : "Start Field Observation";
       document.getElementById("btnBack1").textContent = ar ? "السابق" : "Back";
@@ -470,7 +468,7 @@
       state.step = step;
       var ar = (state.lang === "ar");
       var pct = step === 1 ? "0%" : (step === 2 ? "50%" : (step === 3 ? "85%" : "100%"));
-      var txt = step === 1 ? (ar ? "الخطوة 1 من 3: البيانات الأساسية" : "Step 1 of 3: Basic Info")
+      var txt = step === 1 ? (ar ? "الخطوة 1 من 3: البيانات التعريفية للجولة" : "Step 1 of 3: Observation Setup")
               : step === 2 ? (ar ? "الخطوة 2 من 3: بنود الرصد الميداني" : "Step 2 of 3: Observation Checklist")
               : step === 3 ? (ar ? "الخطوة 3 من 3: الملخص والتصعيد" : "Step 3 of 3: Summary & Escalation")
               : (ar ? "تم الحفظ بنجاح" : "Saved Successfully");
@@ -666,14 +664,26 @@
           if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
-        if (ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
-          var errH = document.getElementById("err2");
-          errH.textContent = (state.lang === "ar") ? "للبنود ذات الخطورة العالية، يرجى كتابة ملاحظة أو إرفاق صورة شاهد." : "For High Risk items, please add a note or attach an evidence photo.";
-          errH.classList.remove("hidden");
-          var elH = document.getElementById("itemCard_" + items[i].itemNumber);
-          if (elH) elH.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
+        var oldInlineAlert = document.getElementById("highRiskAlert_" + items[i].itemNumber);
+    if (oldInlineAlert) oldInlineAlert.remove();
+
+    if (ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
+      var elH = document.getElementById("itemCard_" + items[i].itemNumber);
+      if (elH) {
+        var alertDiv = document.createElement("div");
+        alertDiv.id = "highRiskAlert_" + items[i].itemNumber;
+        alertDiv.className = "mt-3 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 flex items-center gap-1.5";
+        alertDiv.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>' +
+          (state.lang === "ar"
+            ? "للبنود ذات الخطورة العالية، يرجى كتابة ملاحظة أو إرفاق صورة شاهد."
+            : "For high-risk items, please add a note or attach photo evidence.") +
+          '</span>';
+        elH.appendChild(alertDiv);
+        elH.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      document.getElementById("err2").classList.add("hidden");
+      return;
+    }
       }
       document.getElementById("err2").classList.add("hidden");
       document.getElementById("step2Section").classList.add("hidden");
