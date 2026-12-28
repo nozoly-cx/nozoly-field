@@ -654,25 +654,25 @@
 
     function goToStep3() {
   var items = CRITERIA_DATA.itemsByStage[state.stage] || [];
-  var firstMissingEl = null;
+  var firstUnansweredEl = null;
+  var firstMissingRiskEl = null;
 
   for (var i = 0; i < items.length; i++) {
     var ans = state.answers[items[i].itemNumber] || {};
-    if (!ans.result) {
-      var err = document.getElementById("err2");
-      err.textContent = (state.lang === "ar") ? "يرجى تقييم جميع البنود قبل الانتقال للملخص." : "Please evaluate all items before continuing.";
-      err.classList.remove("hidden");
-      var el = document.getElementById("itemCard_" + items[i].itemNumber);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
+    var el = document.getElementById("itemCard_" + items[i].itemNumber);
+
+    // 1. تسجيل أول بند غير مُقيَّم (بدون إيقاف الحلقة)
+    if (!ans.result && !firstUnansweredEl) {
+      firstUnansweredEl = el;
     }
 
+    // 2. حذف أي تنبيه خطورة قديم لهذا البند
     var oldInlineAlert = document.getElementById("highRiskAlert_" + items[i].itemNumber);
     if (oldInlineAlert) oldInlineAlert.remove();
 
+    // 3. إظهار تنبيه الخطورة العالية تحت كل بند تنقصه الملاحظة أو الصورة
     if (ans.riskLevel === "عالي" && !String(ans.notes || "").trim() && !ans.photoBase64) {
-      var elH = document.getElementById("itemCard_" + items[i].itemNumber);
-      if (elH) {
+      if (el) {
         var alertDiv = document.createElement("div");
         alertDiv.id = "highRiskAlert_" + items[i].itemNumber;
         alertDiv.className = "mt-3 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 flex items-center gap-1.5";
@@ -681,19 +681,33 @@
             ? "للبنود ذات الخطورة العالية، يرجى كتابة ملاحظة أو إرفاق صورة شاهد."
             : "For high-risk items, please add a note or attach photo evidence.") +
           '</span>';
-        elH.appendChild(alertDiv);
-        if (!firstMissingEl) firstMissingEl = elH;
+        el.appendChild(alertDiv);
+        if (!firstMissingRiskEl) firstMissingRiskEl = el;
       }
     }
   }
 
-  if (firstMissingEl) {
-    document.getElementById("err2").classList.add("hidden");
-    firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  var err = document.getElementById("err2");
+
+  // الأولوية الأولى: إذا يوجد بند لم يُقيَّم
+  if (firstUnansweredEl) {
+    err.textContent = (state.lang === "ar")
+      ? "يرجى تقييم جميع البنود قبل الانتقال للملخص."
+      : "Please evaluate all items before continuing.";
+    err.classList.remove("hidden");
+    firstUnansweredEl.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
 
-  document.getElementById("err2").classList.add("hidden");
+  // الأولوية الثانية: إذا يوجد بند عالي الخطورة بدون ملاحظة أو صورة
+  if (firstMissingRiskEl) {
+    err.classList.add("hidden");
+    firstMissingRiskEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  // كل شيء مكتمل: الانتقال للخطوة 3
+  err.classList.add("hidden");
   document.getElementById("step2Section").classList.add("hidden");
   document.getElementById("step3Section").classList.remove("hidden");
   updateProgress(3);
