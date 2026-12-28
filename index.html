@@ -662,7 +662,7 @@
     var el = document.getElementById("itemCard_" + items[i].itemNumber);
 
     // 1. تسجيل أول بند غير مُقيَّم (بدون إيقاف الحلقة)
-    if (!ans.result && !firstUnansweredEl) {
+    if (!ans.evaluation && !firstUnansweredEl) {
       firstUnansweredEl = el;
     }
 
